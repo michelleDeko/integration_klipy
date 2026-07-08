@@ -16,12 +16,12 @@ return [
 		['name' => 'config#setSensitiveAdminConfig', 'url' => '/admin-config/sensitive', 'verb' => 'PUT'],
 		['name' => 'config#setUserConfig', 'url' => '/config', 'verb' => 'PUT'],
 		// not used for now
-		['name' => 'giphyAPI#getGifFromId', 'url' => '/gif/{gifId}', 'verb' => 'GET'],
-		['name' => 'giphyAPI#getGifFromDirectUrl', 'url' => '/gif/direct/{gifId}/{domainPrefix}/{fileName}/{cid}/{rid}/{ct}', 'verb' => 'GET'],
-		['name' => 'giphyAPI#privateGetGifFromDirectUrl', 'url' => '/private/gif/direct/{gifId}/{domainPrefix}/{fileName}/{cid}/{rid}/{ct}', 'verb' => 'GET'],
+		['name' => 'klipyAPI#getGifFromId', 'url' => '/gif/{gifId}', 'verb' => 'GET'],
+		['name' => 'klipyAPI#getGifFromDirectUrl', 'url' => '/gif/direct/{gifId}/{hash}/{sub1}/{sub2}/{fileBase}/{fileExt}', 'verb' => 'GET'],
+		['name' => 'klipyAPI#privateGetGifFromDirectUrl', 'url' => '/private/gif/direct/{gifId}/{hash}/{sub1}/{sub2}/{fileBase}/{fileExt}', 'verb' => 'GET'],
 	],
 	'ocs' => [
-		['name' => 'giphyAPI#getTrendingGifs', 'url' => '/api/{apiVersion}/gifs/trending', 'verb' => 'GET', 'requirements' => $requirements],
-		['name' => 'giphyAPI#searchGifs', 'url' => '/api/{apiVersion}/gifs/search', 'verb' => 'GET', 'requirements' => $requirements],
+		['name' => 'klipyAPI#getTrendingGifs', 'url' => '/api/{apiVersion}/gifs/trending', 'verb' => 'GET', 'requirements' => $requirements],
+		['name' => 'klipyAPI#searchGifs', 'url' => '/api/{apiVersion}/gifs/search', 'verb' => 'GET', 'requirements' => $requirements],
 	],
 ];

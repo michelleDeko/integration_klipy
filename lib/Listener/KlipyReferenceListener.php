@@ -5,9 +5,9 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Giphy\Listener;
+namespace OCA\Klipy\Listener;
 
-use OCA\Giphy\AppInfo\Application;
+use OCA\Klipy\AppInfo\Application;
 use OCP\Collaboration\Reference\RenderReferenceEvent;
 use OCP\EventDispatcher\Event;
 use OCP\EventDispatcher\IEventListener;
@@ -16,7 +16,7 @@ use OCP\Util;
 /**
  * @implements IEventListener<RenderReferenceEvent>
  */
-class GiphyReferenceListener implements IEventListener {
+class KlipyReferenceListener implements IEventListener {
 	public function handle(Event $event): void {
 		if (!$event instanceof RenderReferenceEvent) {
 			return;

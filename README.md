@@ -2,23 +2,27 @@
   - SPDX-FileCopyrightText: 2020 Nextcloud GmbH and Nextcloud contributors
   - SPDX-License-Identifier: CC0-1.0
 -->
-# Giphy integration in Nextcloud
+# Klipy integration in Nextcloud
+
+> This app is a community fork of [integration_giphy](https://github.com/nextcloud/integration_giphy), reworked to use the free [KLIPY](https://klipy.com) GIF API instead of Giphy.
 
 This app adds:
 * A search provider for GIFs
 * A link reference provider to render links to GIFs in Talk and Text
 * A custom link picker to get GIF links
 
-> **Note:** To use Smart Picker, start typing with `/giphy`.
+> **Note:** To use Smart Picker, start typing with `/klipy`.
 
 ## 🔧 Configuration
 
 ### Admin settings
 
-There is a "Connected accounts" **admin** settings section to set your Giphy API key.
-You can create a Giphy API key at https://developers.giphy.com/dashboard
+There is a "Connected accounts" **admin** settings section to set your Klipy API key.
+Klipy offers a **lifetime free** GIF API. You can create an API key in the Klipy Partner Panel at https://partner.klipy.com/api-keys
 
-> **Note:** When creating a Giphy API, select the "SDK" type.
+In the same admin section you can also choose the content safety filter level (off / low / medium / high).
+
+> **Note:** A test API key allows up to 100 API calls per hour, which is enough to try the integration out before requesting a production key.
 
 ## 🛠️ State of maintenance
 

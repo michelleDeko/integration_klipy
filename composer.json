@@ -1,10 +1,10 @@
 {
-	"name": "nextcloud/integration_giphy",
+	"name": "nextcloud/integration_klipy",
 	"type": "project",
 	"license": "APL-3.0-or-later",
 	"autoload": {
 		"psr-4": {
-			"OCA\\Giphy\\": "lib/"
+			"OCA\\Klipy\\": "lib/"
 		}
 	},
 	"minimum-stability": "stable",

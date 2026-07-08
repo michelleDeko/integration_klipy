@@ -1,5 +1,5 @@
 OC.L10N.register(
-    "integration_giphy",
+    "integration_klipy",
     {
     "Bad HTTP method" : "Mètodu HTTP no bàlidu",
     "Bad credentials" : "Credentziales non bàlidas",

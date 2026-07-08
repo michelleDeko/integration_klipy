@@ -1,7 +1,7 @@
 {
-	"name": "integration_giphy",
+	"name": "integration_klipy",
 	"version": "0.0.1",
-	"description": "Giphy integration",
+	"description": "Klipy integration",
 	"main": "index.js",
 	"directories": {
 		"test": "tests"
@@ -25,7 +25,7 @@
 	},
 	"keywords": [
 		"gif",
-		"giphy"
+		"klipy"
 	],
 	"author": "Julien Veyssier",
 	"license": "AGPL-3.0",

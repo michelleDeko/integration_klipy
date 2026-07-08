@@ -6,11 +6,11 @@
 <template>
 	<div class="gif-picker-content">
 		<h2>
-			{{ t('integration_giphy', 'Giphy GIF picker') }}
+			{{ t('integration_klipy', 'Klipy GIF picker') }}
 		</h2>
 		<div class="input-wrapper">
 			<NcTextField
-				ref="giphy-search-input"
+				ref="klipy-search-input"
 				v-model="searchQuery"
 				:show-trailing-button="searchQuery !== ''"
 				:label="inputPlaceholder"
@@ -27,7 +27,7 @@
 		<div v-if="gifs.length === 0"
 			class="empty-content-wrapper">
 			<NcEmptyContent v-if="searching"
-				:title="t('integration_giphy', 'Searching...')">
+				:title="t('integration_klipy', 'Searching...')">
 				<template #icon>
 					<NcLoadingIcon />
 				</template>
@@ -39,7 +39,7 @@
 				</template>
 			</NcEmptyContent>
 			<NcEmptyContent v-else
-				:name="t('integration_giphy', 'No results')">
+				:name="t('integration_klipy', 'No results')">
 				<template #icon>
 					<img class="empty-content-img"
 						:src="sadGifUrl">
@@ -59,13 +59,13 @@
 				<template #no-results>
 					<div class="infinite-end">
 						<img :src="sadGifUrl">
-						{{ t('integration_giphy', 'No results') }}
+						{{ t('integration_klipy', 'No results') }}
 					</div>
 				</template>
 				<template #no-more>
 					<div class="infinite-end">
 						<img :src="sadGifUrl">
-						{{ t('integration_giphy', 'No more GIFs') }}
+						{{ t('integration_klipy', 'No more GIFs') }}
 					</div>
 				</template>
 			</InfiniteLoading>
@@ -73,9 +73,8 @@
 		<a class="attribution"
 			target="_blank"
 			:title="poweredByTitle"
-			href="https://giphy.com">
-			<img :src="poweredByImgSrc"
-				:alt="poweredByTitle">
+			href="https://klipy.com">
+			{{ poweredByTitle }}
 		</a>
 	</div>
 </template>
@@ -97,7 +96,7 @@ import { delay } from '../utils.js'
 
 import InfiniteLoading from '@codog/vue3-infinite-loading'
 
-const searchProviderId = 'giphy-search-gifs'
+const searchProviderId = 'klipy-search-gifs'
 const LIMIT = 20
 
 export default {
@@ -131,13 +130,12 @@ export default {
 			searching: false,
 			errorMessage: '',
 			gifs: [],
-			inputPlaceholder: t('integration_giphy', 'Search GIFs'),
+			inputPlaceholder: t('integration_klipy', 'Search GIFs'),
 			cursor: 0,
 			abortController: null,
-			poweredByImgSrc: imagePath('integration_giphy', 'powered-by-giphy.gif'),
-			poweredByTitle: t('integration_giphy', 'Powered by Giphy'),
+			poweredByTitle: t('integration_klipy', 'Powered by KLIPY'),
 			LIMIT,
-			sadGifUrl: imagePath('integration_giphy', 'sad.gif'),
+			sadGifUrl: imagePath('integration_klipy', 'sad.gif'),
 		}
 	},
 
@@ -159,8 +157,8 @@ export default {
 	methods: {
 		focusOnInput() {
 			setTimeout(() => {
-				// this.$refs['giphy-search-input']?.focus()
-				this.$refs['giphy-search-input'].$el.getElementsByTagName('input')[0]?.focus()
+				// this.$refs['klipy-search-input']?.focus()
+				this.$refs['klipy-search-input'].$el.getElementsByTagName('input')[0]?.focus()
 			}, 300)
 		},
 		onSubmit(gif) {
@@ -200,20 +198,20 @@ export default {
 			const url = this.searchQuery === ''
 				? this.cursor === null
 					? generateOcsUrl(
-						'apps/integration_giphy/api/v1/gifs/trending?limit={limit}',
+						'apps/integration_klipy/api/v1/gifs/trending?limit={limit}',
 						{ limit },
 					)
 					: generateOcsUrl(
-						'apps/integration_giphy/api/v1/gifs/trending?cursor={cursor}&limit={limit}',
+						'apps/integration_klipy/api/v1/gifs/trending?cursor={cursor}&limit={limit}',
 						{ cursor: this.cursor, limit },
 					)
 				: this.cursor === null
 					? generateOcsUrl(
-						'apps/integration_giphy/api/v1/gifs/search?term={term}&limit={limit}',
+						'apps/integration_klipy/api/v1/gifs/search?term={term}&limit={limit}',
 						{ searchProviderId, term: this.searchQuery, limit },
 					)
 					: generateOcsUrl(
-						'apps/integration_giphy/api/v1/gifs/search?term={term}&cursor={cursor}&limit={limit}',
+						'apps/integration_klipy/api/v1/gifs/search?term={term}&cursor={cursor}&limit={limit}',
 						{ searchProviderId, term: this.searchQuery, cursor: this.cursor, limit },
 					)
 			return axios.get(url, {
@@ -232,11 +230,11 @@ export default {
 					}
 				})
 				.catch((error) => {
-					console.debug('giphy search request error', error)
+					console.debug('klipy search request error', error)
 					if (error.response?.status === 429) {
-						this.errorMessage = t('integration_giphy', 'Too many requests to Giphy. Please contact your administrator.')
+						this.errorMessage = t('integration_klipy', 'Too many requests to Klipy. Please contact your administrator.')
 					} else if (!isCancel(error)) {
-						this.errorMessage = t('integration_giphy', 'Failed to load GIFs')
+						this.errorMessage = t('integration_klipy', 'Failed to load GIFs')
 					}
 					if (state !== null) {
 						state.complete()
@@ -278,12 +276,11 @@ export default {
 		position: absolute;
 		bottom: 4px;
 		left: 16px;
-		height: 30px;
+		padding: 2px 8px;
+		font-size: 12px;
+		color: var(--color-main-text);
+		background-color: var(--color-background-dark);
 		border-radius: var(--border-radius);
-		border: 2px solid var(--color-background-darker);
-		img {
-			height: 100%;
-		}
 	}
 
 	.input-wrapper {

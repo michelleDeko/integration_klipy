@@ -5,10 +5,10 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Giphy\Tests\Integration;
+namespace OCA\Klipy\Tests\Integration;
 
-use OCA\Giphy\AppInfo\Application;
-use OCA\Giphy\Service\GiphyAPIService;
+use OCA\Klipy\AppInfo\Application;
+use OCA\Klipy\Service\KlipyAPIService;
 use OCP\AppFramework\Services\IAppConfig;
 use OCP\Security\ICrypto;
 use OCP\Server;
@@ -16,9 +16,9 @@ use PHPUnit\Framework\Attributes\Group;
 use Test\TestCase;
 
 #[Group('DB')]
-class GiphyAPIServiceIntegrationTest extends TestCase {
+class KlipyAPIServiceIntegrationTest extends TestCase {
 
-	private GiphyAPIService $service;
+	private KlipyAPIService $service;
 	private IAppConfig $appConfig;
 	private ICrypto $crypto;
 	private ?string $apiKey;
@@ -26,7 +26,7 @@ class GiphyAPIServiceIntegrationTest extends TestCase {
 	protected function setUp(): void {
 		parent::setUp();
 
-		$this->apiKey = getenv('GIPHY_API_KEY') ?: null;
+		$this->apiKey = getenv('KLIPY_API_KEY') ?: null;
 
 		$app = new Application();
 		$this->appConfig = $app->getContainer()->get(IAppConfig::class);
@@ -37,7 +37,7 @@ class GiphyAPIServiceIntegrationTest extends TestCase {
 			$this->appConfig->setAppValueString('api_key', $encryptedKey);
 		}
 
-		$this->service = Server::get(GiphyAPIService::class);
+		$this->service = Server::get(KlipyAPIService::class);
 	}
 
 	protected function tearDown(): void {
@@ -47,19 +47,20 @@ class GiphyAPIServiceIntegrationTest extends TestCase {
 
 	private function requireApiKey(): void {
 		if ($this->apiKey === null) {
-			$this->markTestSkipped('GIPHY_API_KEY not set');
+			$this->markTestSkipped('KLIPY_API_KEY not set');
 		}
 	}
 
 	public function testSearchGifsPagination(): void {
 		$this->requireApiKey();
 
-		$page1 = $this->service->searchGifs('funny', 0, 5);
-		$page2 = $this->service->searchGifs('funny', 5, 5);
+		// Klipy clamps per_page to a minimum of 8
+		$page1 = $this->service->searchGifs('funny', 0, 8);
+		$page2 = $this->service->searchGifs('funny', 8, 8);
 
 		$this->assertIsArray($page1);
 		$this->assertIsArray($page2);
-		$this->assertCount(5, $page1);
+		$this->assertNotEmpty($page1);
 		$this->assertNotEmpty($page2);
 
 		// Verify response structure
@@ -67,47 +68,44 @@ class GiphyAPIServiceIntegrationTest extends TestCase {
 		$this->assertArrayHasKey('id', $gif);
 		$this->assertArrayHasKey('title', $gif);
 		$this->assertArrayHasKey('slug', $gif);
-		$this->assertArrayHasKey('url', $gif);
-		$this->assertArrayHasKey('images', $gif);
-		$this->assertArrayHasKey('original', $gif['images']);
-		$this->assertArrayHasKey('url', $gif['images']['original']);
+		$this->assertArrayHasKey('file', $gif);
+		$this->assertNotEquals('', $this->service->getGifDirectUrl($gif));
 
-		$ids1 = array_column($page1, 'id');
-		$ids2 = array_column($page2, 'id');
-		$this->assertNotEquals($ids1, $ids2, 'Paginated results should return different GIFs');
+		$slugs1 = array_column($page1, 'slug');
+		$slugs2 = array_column($page2, 'slug');
+		$this->assertNotEquals($slugs1, $slugs2, 'Paginated results should return different GIFs');
 	}
 
 	public function testTrendingGifsPagination(): void {
 		$this->requireApiKey();
 
-		$page1 = $this->service->getTrendingGifs(0, 5);
-		$page2 = $this->service->getTrendingGifs(5, 5);
+		$page1 = $this->service->getTrendingGifs(0, 8);
+		$page2 = $this->service->getTrendingGifs(8, 8);
 
 		$this->assertIsArray($page1);
 		$this->assertIsArray($page2);
-		$this->assertCount(5, $page1);
+		$this->assertNotEmpty($page1);
 		$this->assertNotEmpty($page2);
 
 		// Verify response structure
 		$gif = $page1[0];
 		$this->assertArrayHasKey('id', $gif);
-		$this->assertArrayHasKey('title', $gif);
-		$this->assertArrayHasKey('images', $gif);
-		$this->assertArrayHasKey('original', $gif['images']);
+		$this->assertArrayHasKey('slug', $gif);
+		$this->assertArrayHasKey('file', $gif);
 
-		$ids1 = array_column($page1, 'id');
-		$ids2 = array_column($page2, 'id');
-		$this->assertNotEquals($ids1, $ids2, 'Paginated trending results should return different GIFs');
+		$slugs1 = array_column($page1, 'slug');
+		$slugs2 = array_column($page2, 'slug');
+		$this->assertNotEquals($slugs1, $slugs2, 'Paginated trending results should return different GIFs');
 	}
 
 	public function testGetGifFromId(): void {
 		$this->requireApiKey();
 
-		$searchResults = $this->service->searchGifs('hello', 0, 1);
+		$searchResults = $this->service->searchGifs('hello', 0, 8);
 		$this->assertNotEmpty($searchResults);
-		$gifId = $searchResults[0]['id'];
+		$slug = $searchResults[0]['slug'];
 
-		$result = $this->service->getGifFromId($gifId);
+		$result = $this->service->getGifFromId($slug);
 		$this->assertNotNull($result);
 		$this->assertArrayHasKey('body', $result);
 		$this->assertArrayHasKey('headers', $result);
@@ -121,22 +119,22 @@ class GiphyAPIServiceIntegrationTest extends TestCase {
 	public function testGetGifFromDirectUrl(): void {
 		$this->requireApiKey();
 
-		$searchResults = $this->service->searchGifs('wave', 0, 1);
+		$searchResults = $this->service->searchGifs('wave', 0, 8);
 		$this->assertNotEmpty($searchResults);
 		$gif = $searchResults[0];
-		$gifId = $gif['id'];
-		$originalUrl = $gif['images']['original']['url'];
+		$slug = $gif['slug'];
+		$mediaUrl = $this->service->getGifDirectUrl($gif);
+		$this->assertNotEquals('', $mediaUrl);
 
-		$urlInfo = GiphyAPIService::getGifUrlInfo($originalUrl);
+		$urlInfo = KlipyAPIService::getGifUrlInfo($mediaUrl);
 		$this->assertNotNull($urlInfo, 'Should be able to parse the GIF URL');
 
 		$result = $this->service->getGifFromDirectUrl(
-			$gifId,
-			$urlInfo['domainPrefix'],
+			$slug,
+			$urlInfo['hash'],
+			$urlInfo['sub1'],
+			$urlInfo['sub2'],
 			$urlInfo['fileName'],
-			$urlInfo['cid'],
-			$urlInfo['rid'],
-			$urlInfo['ct'],
 		);
 		$this->assertArrayHasKey('body', $result);
 		$this->assertArrayHasKey('headers', $result);
@@ -147,7 +145,7 @@ class GiphyAPIServiceIntegrationTest extends TestCase {
 		$encryptedKey = $this->crypto->encrypt('invalid_api_key_12345');
 		$this->appConfig->setAppValueString('api_key', $encryptedKey);
 
-		$service = Server::get(GiphyAPIService::class);
+		$service = Server::get(KlipyAPIService::class);
 		$result = $service->searchGifs('cat', 0, 5);
 
 		$this->assertIsArray($result);
@@ -157,7 +155,7 @@ class GiphyAPIServiceIntegrationTest extends TestCase {
 	public function testEmptyApiKey(): void {
 		$this->appConfig->setAppValueString('api_key', '');
 
-		$service = Server::get(GiphyAPIService::class);
+		$service = Server::get(KlipyAPIService::class);
 		$result = $service->searchGifs('cat', 0, 5);
 
 		$this->assertIsArray($result);

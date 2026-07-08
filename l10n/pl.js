@@ -1,5 +1,5 @@
 OC.L10N.register(
-    "integration_giphy",
+    "integration_klipy",
     {
     "Bad HTTP method" : "Zła metoda HTTP",
     "Bad credentials" : "Złe poświadczenia",

@@ -8,4 +8,4 @@ import PersonalSettings from './components/PersonalSettings.vue'
 
 const app = createApp(PersonalSettings)
 app.mixin({ methods: { t, n } })
-app.mount('#giphy_prefs')
+app.mount('#klipy_prefs')

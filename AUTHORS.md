@@ -6,3 +6,4 @@
 
 * Julien Veyssier <julien-nc@posteo.net> (Developper)
 * Alexander Piskun <bigcat88@icloud.com> (maintainer)
+* Michelle (Klipy fork) <mail@scrunkly.cat> (yes i used claude)

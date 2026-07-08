@@ -32,8 +32,8 @@ import GifCustomPickerElement from '../../views/GifCustomPickerElement.vue'
 function makeGif(id) {
 	return {
 		title: `gif-${id}`,
-		thumbnailUrl: `https://giphy.com/thumb/${id}`,
-		resourceUrl: `https://giphy.com/gif/${id}`,
+		thumbnailUrl: `https://klipy.com/thumb/${id}`,
+		resourceUrl: `https://klipy.com/gif/${id}`,
 	}
 }
 
@@ -49,7 +49,7 @@ function makeApiResponse(entries, cursor = null) {
 
 function mountPicker() {
 	return mount(GifCustomPickerElement, {
-		props: { providerId: 'giphy-gif' },
+		props: { providerId: 'klipy-gif' },
 		shallow: true,
 		global: {
 			stubs: {
@@ -177,7 +177,7 @@ describe('GifCustomPickerElement', () => {
 		wrapper.vm.onSubmit(gif)
 
 		expect(events).toHaveLength(1)
-		expect(events[0].detail).toBe('https://giphy.com/gif/42')
+		expect(events[0].detail).toBe('https://klipy.com/gif/42')
 	})
 
 	it('aborts in-flight request when a new search starts', async () => {
@@ -204,10 +204,10 @@ describe('GifCustomPickerElement', () => {
 		const wrapper = mountPicker()
 		await flushPromises()
 
-		expect(wrapper.vm.errorMessage).toBe('Too many requests to Giphy. Please contact your administrator.')
+		expect(wrapper.vm.errorMessage).toBe('Too many requests to Klipy. Please contact your administrator.')
 		const emptyContent = wrapper.findComponent({ name: 'NcEmptyContent' })
 		expect(emptyContent.exists()).toBe(true)
-		expect(emptyContent.attributes('name')).toBe('Too many requests to Giphy. Please contact your administrator.')
+		expect(emptyContent.attributes('name')).toBe('Too many requests to Klipy. Please contact your administrator.')
 	})
 
 	it('shows generic error message on non-429 API errors', async () => {

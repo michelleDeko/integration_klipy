@@ -7,7 +7,7 @@ declare(strict_types=1);
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Giphy;
+namespace OCA\Klipy;
 
 use OCP\AppFramework\Services\IAppConfig;
 use OCP\Capabilities\ICapability;
@@ -15,7 +15,7 @@ use OCP\Capabilities\ICapability;
 /**
  * Class Capabilities
  *
- * @package OCA\Giphy
+ * @package OCA\Klipy
  */
 class Capabilities implements ICapability {
 
@@ -33,7 +33,7 @@ class Capabilities implements ICapability {
 		$apiKey = $this->appConfig->getAppValueString('api_key');
 
 		return [
-			'integration_giphy' => [
+			'integration_klipy' => [
 				'enabled' => true,
 				'configured' => $apiKey !== '',
 			],

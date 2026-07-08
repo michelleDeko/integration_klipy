@@ -5,18 +5,18 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Giphy\Service;
+namespace OCA\Klipy\Service;
 
 use OCP\Search\SearchResultEntry;
 
 /**
- * Service to make requests to Giphy REST API
+ * Service to make requests to Klipy REST API
  */
-class GiphySearchService {
+class KlipySearchService {
 
 	public function __construct(
 		string $appName,
-		private GiphyAPIService $giphyAPIService,
+		private KlipyAPIService $klipyAPIService,
 	) {
 	}
 
@@ -30,7 +30,7 @@ class GiphySearchService {
 			$this->getThumbnailUrl($entry, $private),
 			$this->getMainText($entry),
 			$this->getSubline($entry),
-			$this->getLinkToGiphy($entry),
+			$this->getLinkToKlipy($entry),
 			$this->getIcon($entry),
 			false
 		);
@@ -49,15 +49,20 @@ class GiphySearchService {
 	 * @return string
 	 */
 	private function getSubline(array $entry): string {
-		return $entry['username'] ?? $entry['slug'] ?? '';
+		return $entry['slug'] ?? '';
 	}
 
 	/**
+	 * Klipy items do not expose a public page URL, so we build one from the slug.
+	 * This is the text inserted into documents and resolved back by the reference provider.
+	 *
 	 * @param array $entry
 	 * @return string
 	 */
-	private function getLinkToGiphy(array $entry): string {
-		return $entry['url'] ?? '';
+	private function getLinkToKlipy(array $entry): string {
+		return isset($entry['slug'])
+			? 'https://klipy.com/gifs/' . $entry['slug']
+			: '';
 	}
 
 	/**
@@ -74,6 +79,6 @@ class GiphySearchService {
 	 * @return string
 	 */
 	private function getThumbnailUrl(array $entry, bool $private): string {
-		return $this->giphyAPIService->getGifProxiedUrl($entry, 'fixed_width', $private);
+		return $this->klipyAPIService->getGifProxiedUrl($entry, 'sm', $private);
 	}
 }

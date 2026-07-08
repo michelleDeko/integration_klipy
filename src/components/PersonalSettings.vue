@@ -4,18 +4,18 @@
 -->
 
 <template>
-	<div id="giphy_prefs" class="section">
+	<div id="klipy_prefs" class="section">
 		<h2>
-			<GiphyIcon />
-			{{ t('integration_giphy', 'Giphy integration') }}
+			<KlipyIcon />
+			{{ t('integration_klipy', 'Klipy integration') }}
 		</h2>
-		<div id="giphy-content">
+		<div id="klipy-content">
 			<div>
 				<NcNoteCard v-if="!state.admin_search_gifs_enabled" type="info">
-					{{ t('integration_giphy', 'Searching gifs has been disabled by your administrator') }}
+					{{ t('integration_klipy', 'Searching gifs has been disabled by your administrator') }}
 				</NcNoteCard>
 				<NcNoteCard v-if="!state.admin_link_preview_enabled" type="info">
-					{{ t('integration_giphy', 'Gif link previews have been disabled by your administrator') }}
+					{{ t('integration_klipy', 'Gif link previews have been disabled by your administrator') }}
 				</NcNoteCard>
 			</div>
 			<NcFormBox>
@@ -23,13 +23,13 @@
 					:model-value="state.admin_search_gifs_enabled && state.search_gifs_enabled"
 					:disabled="!state.admin_search_gifs_enabled"
 					@update:model-value="onCheckboxChanged($event, 'search_gifs_enabled')">
-					{{ t('integration_giphy', 'Enable search provider for GIFs') }}
+					{{ t('integration_klipy', 'Enable search provider for GIFs') }}
 				</NcFormBoxSwitch>
 				<NcFormBoxSwitch
 					:model-value="state.admin_link_preview_enabled && state.link_preview_enabled"
 					:disabled="!state.admin_link_preview_enabled"
 					@update:model-value="onCheckboxChanged($event, 'link_preview_enabled')">
-					{{ t('integration_giphy', 'Enable Giphy link previews') }}
+					{{ t('integration_klipy', 'Enable Klipy link previews') }}
 				</NcFormBoxSwitch>
 			</NcFormBox>
 		</div>
@@ -37,7 +37,7 @@
 </template>
 
 <script>
-import GiphyIcon from './icons/GiphyIcon.vue'
+import KlipyIcon from './icons/KlipyIcon.vue'
 
 import { loadState } from '@nextcloud/initial-state'
 import { generateUrl } from '@nextcloud/router'
@@ -52,7 +52,7 @@ export default {
 	name: 'PersonalSettings',
 
 	components: {
-		GiphyIcon,
+		KlipyIcon,
 		NcFormBox,
 		NcFormBoxSwitch,
 		NcNoteCard,
@@ -62,7 +62,7 @@ export default {
 
 	data() {
 		return {
-			state: loadState('integration_giphy', 'user-config'),
+			state: loadState('integration_klipy', 'user-config'),
 		}
 	},
 
@@ -84,13 +84,13 @@ export default {
 			const req = {
 				values,
 			}
-			const url = generateUrl('/apps/integration_giphy/config')
+			const url = generateUrl('/apps/integration_klipy/config')
 			try {
 				await axios.put(url, req)
-				showSuccess(t('integration_giphy', 'Giphy options saved'))
+				showSuccess(t('integration_klipy', 'Klipy options saved'))
 			} catch (e) {
 				showError(
-					t('integration_giphy', 'Failed to save Giphy options')
+					t('integration_klipy', 'Failed to save Klipy options')
 					+ ': ' + e.response?.data?.error,
 				)
 			}
@@ -100,8 +100,8 @@ export default {
 </script>
 
 <style scoped lang="scss">
-#giphy_prefs {
-	#giphy-content {
+#klipy_prefs {
+	#klipy-content {
 		margin-left: 40px;
 		display: flex;
 		flex-direction: column;

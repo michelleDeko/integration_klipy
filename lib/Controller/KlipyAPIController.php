@@ -5,10 +5,10 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Giphy\Controller;
+namespace OCA\Klipy\Controller;
 
-use OCA\Giphy\Service\GiphyAPIService;
-use OCA\Giphy\Service\GiphySearchService;
+use OCA\Klipy\Service\KlipyAPIService;
+use OCA\Klipy\Service\KlipySearchService;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
@@ -20,13 +20,13 @@ use OCP\AppFramework\OCSController;
 use OCP\IRequest;
 use OCP\Search\SearchResultEntry;
 
-class GiphyAPIController extends OCSController {
+class KlipyAPIController extends OCSController {
 
 	public function __construct(
 		string $appName,
 		IRequest $request,
-		private GiphyAPIService $giphyAPIService,
-		private GiphySearchService $giphySearchService,
+		private KlipyAPIService $klipyAPIService,
+		private KlipySearchService $klipySearchService,
 		?string $userId,
 	) {
 		parent::__construct($appName, $request);
@@ -34,14 +34,14 @@ class GiphyAPIController extends OCSController {
 
 	/**
 	 * Get gif content
-	 * @param string $gifId
-	 * @param string $preferredVersion
+	 * @param string $gifId The Klipy GIF slug
+	 * @param string $preferredVersion One of 'hd', 'md', 'sm'
 	 * @return DataDisplayResponse The gif image content
 	 * @throws \Exception
 	 */
 	#[PublicPage]
-	public function getGifFromId(string $gifId, string $preferredVersion = 'original'): DataDisplayResponse {
-		$gif = $this->giphyAPIService->getGifFromId($gifId, $preferredVersion);
+	public function getGifFromId(string $gifId, string $preferredVersion = 'hd'): DataDisplayResponse {
+		$gif = $this->klipyAPIService->getGifFromId($gifId, $preferredVersion);
 		if ($gif !== null && isset($gif['body'], $gif['headers'])) {
 			$response = new DataDisplayResponse(
 				$gif['body'],
@@ -59,18 +59,18 @@ class GiphyAPIController extends OCSController {
 	 * Used by the top-right unified search because we can't inject the request token to pass the CSRF check
 	 *
 	 * @param string $gifId
-	 * @param string $domainPrefix
-	 * @param string $fileName
-	 * @param string $cid
-	 * @param string $rid
-	 * @param string $ct
+	 * @param string $hash
+	 * @param string $sub1
+	 * @param string $sub2
+	 * @param string $fileBase
+	 * @param string $fileExt
 	 * @return DataDisplayResponse The gif image content
 	 * @throws \Exception
 	 */
 	#[NoAdminRequired]
 	#[NoCSRFRequired]
-	public function privateGetGifFromDirectUrl(string $gifId, string $domainPrefix, string $fileName, string $cid, string $rid, string $ct): DataDisplayResponse {
-		return $this->getGifFromDirectUrl($gifId, $domainPrefix, $fileName, $cid, $rid, $ct);
+	public function privateGetGifFromDirectUrl(string $gifId, string $hash, string $sub1, string $sub2, string $fileBase, string $fileExt): DataDisplayResponse {
+		return $this->getGifFromDirectUrl($gifId, $hash, $sub1, $sub2, $fileBase, $fileExt);
 	}
 
 	/**
@@ -79,18 +79,19 @@ class GiphyAPIController extends OCSController {
 	 * Public because the picker can be used in public pages
 	 *
 	 * @param string $gifId
-	 * @param string $domainPrefix
-	 * @param string $fileName
-	 * @param string $cid
-	 * @param string $rid
-	 * @param string $ct
+	 * @param string $hash
+	 * @param string $sub1
+	 * @param string $sub2
+	 * @param string $fileBase
+	 * @param string $fileExt
 	 * @return DataDisplayResponse The gif image content
 	 * @throws \Exception
 	 */
 	#[PublicPage]
 	#[NoCSRFRequired]
-	public function getGifFromDirectUrl(string $gifId, string $domainPrefix, string $fileName, string $cid, string $rid, string $ct): DataDisplayResponse {
-		$gif = $this->giphyAPIService->getGifFromDirectUrl($gifId, $domainPrefix, $fileName, $cid, $rid, $ct);
+	public function getGifFromDirectUrl(string $gifId, string $hash, string $sub1, string $sub2, string $fileBase, string $fileExt): DataDisplayResponse {
+		$fileName = $fileExt === '' ? $fileBase : $fileBase . '.' . $fileExt;
+		$gif = $this->klipyAPIService->getGifFromDirectUrl($gifId, $hash, $sub1, $sub2, $fileName);
 		if (isset($gif['body'], $gif['headers'])) {
 			$response = new DataDisplayResponse(
 				$gif['body'],
@@ -110,14 +111,14 @@ class GiphyAPIController extends OCSController {
 	 */
 	#[PublicPage]
 	public function getTrendingGifs(int $cursor = 0, int $limit = 10): DataResponse {
-		$gifs = $this->giphyAPIService->getTrendingGifs($cursor, $limit);
+		$gifs = $this->klipyAPIService->getTrendingGifs($cursor, $limit);
 		if (isset($gifs['error'])) {
 			$statusCode = $gifs['statusCode'] ?? Http::STATUS_BAD_REQUEST;
 			return new DataResponse($gifs, $statusCode);
 		}
 
 		$formattedEntries = array_map(function (array $gif): SearchResultEntry {
-			return $this->giphySearchService->getSearchResultFromAPIEntry($gif);
+			return $this->klipySearchService->getSearchResultFromAPIEntry($gif);
 		}, $gifs);
 		$responseData = [
 			'entries' => $formattedEntries,
@@ -136,14 +137,14 @@ class GiphyAPIController extends OCSController {
 	 */
 	#[PublicPage]
 	public function searchGifs(string $term, int $cursor = 0, int $limit = 10): DataResponse {
-		$gifs = $this->giphyAPIService->searchGifs($term, $cursor, $limit);
+		$gifs = $this->klipyAPIService->searchGifs($term, $cursor, $limit);
 		if (isset($gifs['error'])) {
 			$statusCode = $gifs['statusCode'] ?? Http::STATUS_BAD_REQUEST;
 			return new DataResponse($gifs, $statusCode);
 		}
 
 		$formattedEntries = array_map(function (array $gif): SearchResultEntry {
-			return $this->giphySearchService->getSearchResultFromAPIEntry($gif);
+			return $this->klipySearchService->getSearchResultFromAPIEntry($gif);
 		}, $gifs);
 		$responseData = [
 			'entries' => $formattedEntries,

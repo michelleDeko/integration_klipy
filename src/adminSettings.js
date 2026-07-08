@@ -8,4 +8,4 @@ import AdminSettings from './components/AdminSettings.vue'
 
 const app = createApp(AdminSettings)
 app.mixin({ methods: { t, n } })
-app.mount('#giphy_prefs')
+app.mount('#klipy_prefs')

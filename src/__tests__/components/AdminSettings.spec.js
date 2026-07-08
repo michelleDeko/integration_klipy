@@ -15,7 +15,7 @@ vi.mock('@nextcloud/router', () => ({
 vi.mock('@nextcloud/initial-state', () => ({
 	loadState: () => ({
 		api_key: 'test-key',
-		rating: 'pg',
+		content_filter: 'medium',
 		search_gifs_enabled: true,
 		link_preview_enabled: false,
 	}),
@@ -43,42 +43,42 @@ describe('AdminSettings', () => {
 		confirmPassword.mockResolvedValue(undefined)
 	})
 
-	it('ratingOptions returns all 4 ratings with id/value/label', () => {
+	it('contentFilterOptions returns all 4 levels with id/value/label', () => {
 		const wrapper = mountAdmin()
-		const opts = wrapper.vm.ratingOptions
+		const opts = wrapper.vm.contentFilterOptions
 		expect(opts).toHaveLength(4)
-		expect(opts.map(o => o.value)).toEqual(['g', 'pg', 'pg-13', 'r'])
+		expect(opts.map(o => o.value)).toEqual(['off', 'low', 'medium', 'high'])
 		opts.forEach(o => {
 			expect(o).toHaveProperty('id')
 			expect(o).toHaveProperty('label')
 		})
 	})
 
-	it('selectedRating returns matching option for the current state', () => {
+	it('selectedContentFilter returns matching option for the current state', () => {
 		const wrapper = mountAdmin()
-		// state.rating = 'pg' from loadState mock
-		expect(wrapper.vm.selectedRating).toEqual({
-			id: 'pg',
-			value: 'pg',
-			label: 'PG - Level 2',
+		// state.content_filter = 'medium' from loadState mock
+		expect(wrapper.vm.selectedContentFilter).toEqual({
+			id: 'medium',
+			value: 'medium',
+			label: 'Medium',
 		})
 	})
 
-	it('selectedRating returns null for unknown rating', () => {
+	it('selectedContentFilter returns null for unknown value', () => {
 		const wrapper = mountAdmin()
-		wrapper.vm.state.rating = 'xxx'
-		expect(wrapper.vm.selectedRating).toBeNull()
+		wrapper.vm.state.content_filter = 'xxx'
+		expect(wrapper.vm.selectedContentFilter).toBeNull()
 	})
 
 	it('saveOptions calls normal endpoint for non-sensitive values', async () => {
 		const wrapper = mountAdmin()
-		await wrapper.vm.saveOptions({ rating: 'g' })
+		await wrapper.vm.saveOptions({ content_filter: 'high' })
 		await flushPromises()
 
 		expect(confirmPassword).not.toHaveBeenCalled()
 		expect(axiosMock.put).toHaveBeenCalledWith(
-			'/apps/integration_giphy/admin-config',
-			{ values: { rating: 'g' } },
+			'/apps/integration_klipy/admin-config',
+			{ values: { content_filter: 'high' } },
 		)
 		expect(showSuccess).toHaveBeenCalled()
 	})
@@ -90,7 +90,7 @@ describe('AdminSettings', () => {
 
 		expect(confirmPassword).toHaveBeenCalled()
 		expect(axiosMock.put).toHaveBeenCalledWith(
-			'/apps/integration_giphy/admin-config/sensitive',
+			'/apps/integration_klipy/admin-config/sensitive',
 			{ values: { api_key: 'new-key' } },
 		)
 	})
@@ -99,7 +99,7 @@ describe('AdminSettings', () => {
 		axiosMock.put.mockRejectedValue(new Error('network'))
 
 		const wrapper = mountAdmin()
-		await wrapper.vm.saveOptions({ rating: 'r' })
+		await wrapper.vm.saveOptions({ content_filter: 'low' })
 		await flushPromises()
 
 		expect(showError).toHaveBeenCalled()
@@ -111,7 +111,7 @@ describe('AdminSettings', () => {
 		await flushPromises()
 
 		expect(axiosMock.put).toHaveBeenCalledWith(
-			'/apps/integration_giphy/admin-config',
+			'/apps/integration_klipy/admin-config',
 			{ values: { search_gifs_enabled: '0' } },
 		)
 	})

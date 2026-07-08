@@ -7,11 +7,11 @@ declare(strict_types=1);
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Giphy\Search;
+namespace OCA\Klipy\Search;
 
-use OCA\Giphy\AppInfo\Application;
-use OCA\Giphy\Service\GiphyAPIService;
-use OCA\Giphy\Service\GiphySearchService;
+use OCA\Klipy\AppInfo\Application;
+use OCA\Klipy\Service\KlipyAPIService;
+use OCA\Klipy\Service\KlipySearchService;
 use OCP\App\IAppManager;
 use OCP\IConfig;
 use OCP\IL10N;
@@ -22,14 +22,14 @@ use OCP\Search\ISearchQuery;
 use OCP\Search\SearchResult;
 use OCP\Search\SearchResultEntry;
 
-class GiphySearchGifsProvider implements IProvider, IExternalProvider {
+class KlipySearchGifsProvider implements IProvider, IExternalProvider {
 
 	public function __construct(
 		private IAppManager $appManager,
 		private IL10N $l10n,
 		private IConfig $config,
-		private GiphyAPIService $giphyAPIService,
-		private GiphySearchService $giphySearchService,
+		private KlipyAPIService $klipyAPIService,
+		private KlipySearchService $klipySearchService,
 	) {
 	}
 
@@ -37,14 +37,14 @@ class GiphySearchGifsProvider implements IProvider, IExternalProvider {
 	 * @inheritDoc
 	 */
 	public function getId(): string {
-		return 'giphy-search-gifs';
+		return 'klipy-search-gifs';
 	}
 
 	/**
 	 * @inheritDoc
 	 */
 	public function getName(): string {
-		return $this->l10n->t('Giphy GIFs');
+		return $this->l10n->t('Klipy GIFs');
 	}
 
 	/**
@@ -52,7 +52,7 @@ class GiphySearchGifsProvider implements IProvider, IExternalProvider {
 	 */
 	public function getOrder(string $route, array $routeParameters): int {
 		if (strpos($route, Application::APP_ID . '.') === 0) {
-			// Active app, prefer Giphy results
+			// Active app, prefer Klipy results
 			return -1;
 		}
 
@@ -83,7 +83,7 @@ class GiphySearchGifsProvider implements IProvider, IExternalProvider {
 			}
 		}
 
-		$searchResult = $this->giphyAPIService->searchGifs($term, $offset, $limit);
+		$searchResult = $this->klipyAPIService->searchGifs($term, $offset, $limit);
 		if (isset($searchResult['error'])) {
 			$gifs = [];
 		} else {
@@ -91,13 +91,15 @@ class GiphySearchGifsProvider implements IProvider, IExternalProvider {
 		}
 
 		$formattedResults = array_map(function (array $gif): SearchResultEntry {
-			return $this->giphySearchService->getSearchResultFromAPIEntry($gif, true);
+			return $this->klipySearchService->getSearchResultFromAPIEntry($gif, true);
 		}, $gifs);
 
 		return SearchResult::paginated(
 			$this->getName(),
 			$formattedResults,
-			$offset + $limit
+			// advance by the actual number of results: Klipy clamps per_page (min 8),
+			// so the page size may differ from the requested limit
+			$offset + count($formattedResults)
 		);
 	}
 

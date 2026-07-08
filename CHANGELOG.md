@@ -10,6 +10,16 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## 3.0.0 - 2026-07-08
+
+### Changed
+
+- Forked from `integration_giphy` (2.2.1) and reworked to use the free [KLIPY](https://klipy.com) GIF API instead of Giphy
+- App id is now `integration_klipy`, PHP namespace is `OCA\Klipy`
+- Media is fetched from the Klipy API (`api.klipy.com`) and proxied from the Klipy CDN (`static.klipy.com`)
+- Replaced the Giphy rating filter (g/pg/pg-13/r) with the Klipy content safety filter (off/low/medium/high)
+- API key is now created in the Klipy Partner Panel
+
 ## 2.2.1 - 2026-04-20
 
 ### Added

@@ -1,5 +1,5 @@
 OC.L10N.register(
-    "integration_giphy",
+    "integration_klipy",
     {
     "Searching..." : "Duke kërkuar...",
     "No results" : "Asnjë rezultat"

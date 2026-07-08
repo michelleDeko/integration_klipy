@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-$appId = OCA\Giphy\AppInfo\Application::APP_ID;
+$appId = OCA\Klipy\AppInfo\Application::APP_ID;
 \OCP\Util::addScript($appId, $appId . '-personalSettings');
 ?>
 
-<div id="giphy_prefs"></div>
+<div id="klipy_prefs"></div>

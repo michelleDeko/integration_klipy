@@ -4,17 +4,17 @@
 -->
 
 <template>
-	<div id="giphy_prefs" class="section">
+	<div id="klipy_prefs" class="section">
 		<h2>
-			<GiphyIcon />
-			{{ t('integration_giphy', 'Giphy integration') }}
+			<KlipyIcon />
+			{{ t('integration_klipy', 'Klipy integration') }}
 		</h2>
-		<div id="giphy-content">
+		<div id="klipy-content">
 			<NcTextField
 				v-model="state.api_key"
 				class="input"
 				type="password"
-				:label="t('integration_giphy', 'Giphy API key')"
+				:label="t('integration_klipy', 'Klipy API key')"
 				:show-trailing-button="!!state.api_key"
 				@update:model-value="onInput"
 				@trailing-button-click="state.api_key = '' ; onInput()">
@@ -25,30 +25,30 @@
 			<NcNoteCard v-if="state.api_key === ''"
 				type="info">
 				<p>
-					{{ t('integration_giphy', 'You can create a Giphy API key in your Giphy developer settings.') }}
+					{{ t('integration_klipy', 'You can create a free Klipy API key in the Klipy Partner Panel.') }}
 				</p>
-				<a href="https://developers.giphy.com/dashboard/" target="_blank" class="external">
-					{{ t('integration_giphy', 'Giphy developer settings') }}
+				<a href="https://partner.klipy.com/api-keys" target="_blank" class="external">
+					{{ t('integration_klipy', 'Klipy Partner Panel') }}
 				</a>
 			</NcNoteCard>
 			<NcSelect
-				:model-value="selectedRating"
-				class="rating-select"
-				:input-label="t('integration_giphy', 'Rating filter')"
+				:model-value="selectedContentFilter"
+				class="content-filter-select"
+				:input-label="t('integration_klipy', 'Content filter')"
 				label="label"
-				:options="ratingOptions"
-				input-id="giphy-rating-select"
-				@update:model-value="onRatingChange" />
+				:options="contentFilterOptions"
+				input-id="klipy-content-filter-select"
+				@update:model-value="onContentFilterChange" />
 			<NcFormBox>
 				<NcFormBoxSwitch
 					:model-value="state.search_gifs_enabled"
 					@update:model-value="onCheckboxChanged($event, 'search_gifs_enabled')">
-					{{ t('integration_giphy', 'Enable search provider for GIFs') }}
+					{{ t('integration_klipy', 'Enable search provider for GIFs') }}
 				</NcFormBoxSwitch>
 				<NcFormBoxSwitch
 					:model-value="state.link_preview_enabled"
 					@update:model-value="onCheckboxChanged($event, 'link_preview_enabled')">
-					{{ t('integration_giphy', 'Enable Giphy link previews') }}
+					{{ t('integration_klipy', 'Enable Klipy link previews') }}
 				</NcFormBoxSwitch>
 			</NcFormBox>
 		</div>
@@ -58,7 +58,7 @@
 <script>
 import KeyOutlineIcon from 'vue-material-design-icons/KeyOutline.vue'
 
-import GiphyIcon from './icons/GiphyIcon.vue'
+import KlipyIcon from './icons/KlipyIcon.vue'
 
 import { loadState } from '@nextcloud/initial-state'
 import { generateUrl } from '@nextcloud/router'
@@ -73,22 +73,23 @@ import NcSelect from '@nextcloud/vue/components/NcSelect'
 import NcNoteCard from '@nextcloud/vue/components/NcNoteCard'
 import NcTextField from '@nextcloud/vue/components/NcTextField'
 
-const ratings = {
-	g: {
-		value: 'g',
-		label: t('integration_giphy', 'G - Level 1'),
+// Klipy content safety filter levels
+const contentFilters = {
+	off: {
+		value: 'off',
+		label: t('integration_klipy', 'Off - no filtering'),
 	},
-	pg: {
-		value: 'pg',
-		label: t('integration_giphy', 'PG - Level 2'),
+	low: {
+		value: 'low',
+		label: t('integration_klipy', 'Low'),
 	},
-	'pg-13': {
-		value: 'pg-13',
-		label: t('integration_giphy', 'PG 13 - Level 3'),
+	medium: {
+		value: 'medium',
+		label: t('integration_klipy', 'Medium'),
 	},
-	r: {
-		value: 'r',
-		label: t('integration_giphy', 'R - Level 4'),
+	high: {
+		value: 'high',
+		label: t('integration_klipy', 'High - strictest'),
 	},
 }
 
@@ -96,7 +97,7 @@ export default {
 	name: 'AdminSettings',
 
 	components: {
-		GiphyIcon,
+		KlipyIcon,
 		NcFormBox,
 		NcFormBoxSwitch,
 		NcSelect,
@@ -109,29 +110,29 @@ export default {
 
 	data() {
 		return {
-			state: loadState('integration_giphy', 'admin-config'),
+			state: loadState('integration_klipy', 'admin-config'),
 			// to prevent some browsers to fill fields with remembered passwords
 			readonly: true,
 		}
 	},
 
 	computed: {
-		ratingOptions() {
-			return Object.values(ratings).map(ra => {
+		contentFilterOptions() {
+			return Object.values(contentFilters).map(cf => {
 				return {
-					id: ra.value,
-					value: ra.value,
-					label: ra.label,
+					id: cf.value,
+					value: cf.value,
+					label: cf.label,
 				}
 			})
 		},
-		selectedRating() {
-			if (ratings[this.state.rating]) {
-				const ra = ratings[this.state.rating]
+		selectedContentFilter() {
+			if (contentFilters[this.state.content_filter]) {
+				const cf = contentFilters[this.state.content_filter]
 				return {
-					id: ra.value,
-					value: ra.value,
-					label: ra.label,
+					id: cf.value,
+					value: cf.value,
+					label: cf.label,
 				}
 			}
 			return null
@@ -149,10 +150,9 @@ export default {
 			this.state[key] = newValue
 			this.saveOptions({ [key]: this.state[key] ? '1' : '0' })
 		},
-		onRatingChange(newRating) {
-			console.debug('rating change', newRating)
-			this.state.rating = newRating.value
-			this.saveOptions({ rating: this.state.rating })
+		onContentFilterChange(newContentFilter) {
+			this.state.content_filter = newContentFilter.value
+			this.saveOptions({ content_filter: this.state.content_filter })
 		},
 		onInput() {
 			delay(() => {
@@ -170,14 +170,14 @@ export default {
 				values,
 			}
 			const url = sensitive
-				? generateUrl('/apps/integration_giphy/admin-config/sensitive')
-				: generateUrl('/apps/integration_giphy/admin-config')
+				? generateUrl('/apps/integration_klipy/admin-config/sensitive')
+				: generateUrl('/apps/integration_klipy/admin-config')
 			axios.put(url, req)
 				.then((response) => {
-					showSuccess(t('integration_giphy', 'Giphy admin options saved'))
+					showSuccess(t('integration_klipy', 'Klipy admin options saved'))
 				})
 				.catch((error) => {
-					showError(t('integration_giphy', 'Failed to save Giphy admin options'))
+					showError(t('integration_klipy', 'Failed to save Klipy admin options'))
 					console.error(error)
 				})
 		},
@@ -186,8 +186,8 @@ export default {
 </script>
 
 <style scoped lang="scss">
-#giphy_prefs {
-	#giphy-content {
+#klipy_prefs {
+	#klipy-content {
 		margin-left: 40px;
 		display: flex;
 		flex-direction: column;
@@ -202,7 +202,7 @@ export default {
 		justify-content: start;
 	}
 
-	.rating-select {
+	.content-filter-select {
 		min-width: 350px;
 		margin: 0 !important;
 	}

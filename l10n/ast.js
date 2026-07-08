@@ -1,10 +1,10 @@
 OC.L10N.register(
-    "integration_giphy",
+    "integration_klipy",
     {
     "GIF not found" : "Nun s'atopó'l GIF",
-    "Giphy GIFs" : "GIFs de Giphy",
-    "Giphy API key" : "Clave de l'API de Giphy",
-    "Powered by Giphy" : "Cola teunoloxía de Giphy",
+    "Klipy GIFs" : "GIFs de Klipy",
+    "Klipy API key" : "Clave de l'API de Klipy",
+    "Powered by Klipy" : "Cola teunoloxía de Klipy",
     "Searching..." : "Buscando…",
     "No results" : "Nun hai nengún resultáu"
 },

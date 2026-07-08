@@ -5,12 +5,12 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Giphy\AppInfo;
+namespace OCA\Klipy\AppInfo;
 
-use OCA\Giphy\Capabilities;
-use OCA\Giphy\Listener\GiphyReferenceListener;
-use OCA\Giphy\Reference\GiphyReferenceProvider;
-use OCA\Giphy\Search\GiphySearchGifsProvider;
+use OCA\Klipy\Capabilities;
+use OCA\Klipy\Listener\KlipyReferenceListener;
+use OCA\Klipy\Reference\KlipyReferenceProvider;
+use OCA\Klipy\Search\KlipySearchGifsProvider;
 
 use OCP\AppFramework\App;
 use OCP\AppFramework\Bootstrap\IBootContext;
@@ -22,8 +22,9 @@ use OCP\IConfig;
 
 class Application extends App implements IBootstrap {
 
-	public const APP_ID = 'integration_giphy';
-	public const DEFAULT_RATING = 'g';
+	public const APP_ID = 'integration_klipy';
+	// Klipy content safety filter level, one of: off, low, medium, high
+	public const DEFAULT_CONTENT_FILTER = 'high';
 
 	private IConfig $config;
 
@@ -42,12 +43,12 @@ class Application extends App implements IBootstrap {
 		$apiKey = $this->config->getAppValue(Application::APP_ID, 'api_key');
 
 		if ($adminSearchGifsEnabled && $apiKey !== '') {
-			$context->registerSearchProvider(GiphySearchGifsProvider::class);
+			$context->registerSearchProvider(KlipySearchGifsProvider::class);
 		}
 
 		if ($adminLinkPreviewEnabled && $apiKey !== '') {
-			$context->registerReferenceProvider(GiphyReferenceProvider::class);
-			$context->registerEventListener(RenderReferenceEvent::class, GiphyReferenceListener::class);
+			$context->registerReferenceProvider(KlipyReferenceProvider::class);
+			$context->registerEventListener(RenderReferenceEvent::class, KlipyReferenceListener::class);
 		}
 	}
 

@@ -5,11 +5,11 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Giphy\Reference;
+namespace OCA\Klipy\Reference;
 
 use OC\Collaboration\Reference\LinkReferenceProvider;
-use OCA\Giphy\AppInfo\Application;
-use OCA\Giphy\Service\GiphyAPIService;
+use OCA\Klipy\AppInfo\Application;
+use OCA\Klipy\Service\KlipyAPIService;
 use OCP\Collaboration\Reference\ADiscoverableReferenceProvider;
 use OCP\Collaboration\Reference\IReference;
 use OCP\Collaboration\Reference\IReferenceManager;
@@ -20,12 +20,12 @@ use OCP\IL10N;
 
 use OCP\IURLGenerator;
 
-class GiphyReferenceProvider extends ADiscoverableReferenceProvider implements ISearchableReferenceProvider {
+class KlipyReferenceProvider extends ADiscoverableReferenceProvider implements ISearchableReferenceProvider {
 
 	private const RICH_OBJECT_TYPE = Application::APP_ID . '_gif';
 
 	public function __construct(
-		private GiphyAPIService $giphyAPIService,
+		private KlipyAPIService $klipyAPIService,
 		private IConfig $config,
 		private IL10N $l10n,
 		private IURLGenerator $urlGenerator,
@@ -40,14 +40,14 @@ class GiphyReferenceProvider extends ADiscoverableReferenceProvider implements I
 	 * @inheritDoc
 	 */
 	public function getId(): string {
-		return 'giphy-gif';
+		return 'klipy-gif';
 	}
 
 	/**
 	 * @inheritDoc
 	 */
 	public function getTitle(): string {
-		return $this->l10n->t('GIF picker (by Giphy)');
+		return $this->l10n->t('GIF picker (by Klipy)');
 	}
 
 	/**
@@ -70,7 +70,7 @@ class GiphyReferenceProvider extends ADiscoverableReferenceProvider implements I
 	 * @inheritDoc
 	 */
 	public function getSupportedSearchProviderIds(): array {
-		return ['giphy-search-gifs'];
+		return ['klipy-search-gifs'];
 	}
 
 	/**
@@ -100,17 +100,16 @@ class GiphyReferenceProvider extends ADiscoverableReferenceProvider implements I
 
 		$gifId = $this->getGifId($referenceText);
 		if ($gifId !== null) {
-			$gifInfo = $this->giphyAPIService->getGifInfo($gifId);
+			$gifInfo = $this->klipyAPIService->getGifInfo($gifId);
 			$reference = new Reference($referenceText);
 			if (
-				isset(
-					$gifInfo['title'], $gifInfo['slug'], $gifInfo['images'],
-					$gifInfo['images']['original'], $gifInfo['images']['original']['url'],
-				)
+				!isset($gifInfo['error'])
+				&& isset($gifInfo['slug'], $gifInfo['file'])
+				&& $this->klipyAPIService->getGifDirectUrl($gifInfo) !== ''
 			) {
 				$reference->setTitle($gifInfo['title'] ?? 'Unknown title');
-				$reference->setDescription($gifInfo['username'] ?? $gifInfo['slug'] ?? $gifId);
-				$imageUrl = $this->giphyAPIService->getGifProxiedUrl($gifInfo);
+				$reference->setDescription($gifInfo['slug'] ?? $gifId);
+				$imageUrl = $this->klipyAPIService->getGifProxiedUrl($gifInfo);
 				$reference->setImageUrl($imageUrl);
 
 				$gifInfo['proxied_url'] = $imageUrl;
@@ -129,22 +128,15 @@ class GiphyReferenceProvider extends ADiscoverableReferenceProvider implements I
 	}
 
 	/**
+	 * Extract the Klipy GIF slug from a supported link.
+	 * The whole slug (e.g. "hello-hi-662") is the identifier used by the Klipy items endpoint.
+	 *
 	 * @param string $url
 	 * @return string|null
 	 */
 	private function getGifId(string $url): ?string {
-		// support 2 types of links:
-		// https://giphy.com/gifs/seal-sappy-seals-BaDsH4FpMBnqdK8J0g
-		preg_match('/^(?:https?:\/\/)?(?:www\.)?giphy\.com\/gifs\/([^\/?&]+)$/i', $url, $matches);
-		if (count($matches) > 1) {
-			$slug = $matches[1];
-			$parts = explode('-', $slug);
-			return end($parts);
-		}
-
-		// https://media.giphy.com/media/BaDsH4FpMBnqdK8J0g/giphy.gif
-		preg_match('/^(?:https?:\/\/)?(?:www\.)?media\.giphy\.com\/media\/([^\/?&]+)\/giphy\.gif$/i', $url, $matches);
-		if (count($matches) > 1) {
+		// https://klipy.com/gifs/hello-hi-662
+		if (preg_match('/^(?:https?:\/\/)?(?:www\.)?klipy\.com\/gifs\/([^\/?&#]+)$/i', $url, $matches)) {
 			return $matches[1];
 		}
 

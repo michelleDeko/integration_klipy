@@ -57,7 +57,7 @@ describe('delay', () => {
 		const cb = vi.fn()
 		const delayed = delay(cb, 50)
 
-		const context = { name: 'giphy' }
+		const context = { name: 'klipy' }
 		delayed.call(context, 'arg1', 'arg2')
 
 		vi.advanceTimersByTime(50)

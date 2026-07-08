@@ -6,7 +6,7 @@
 <template>
 	<span :aria-hidden="!title"
 		:aria-label="title"
-		class="material-design-icon giphy-icon"
+		class="material-design-icon klipy-icon"
 		role="img"
 		v-bind="$attrs"
 		@click="$emit('click', $event)">
@@ -33,7 +33,7 @@
 
 <script>
 export default {
-	name: 'GiphyIcon',
+	name: 'KlipyIcon',
 	props: {
 		title: {
 			type: String,

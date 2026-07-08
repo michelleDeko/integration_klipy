@@ -10,7 +10,7 @@
       <directory suffix=".php">../lib</directory>
     </include>
   </coverage>
-  <testsuite name="Giphy Integration Tests">
+  <testsuite name="Klipy Integration Tests">
     <directory suffix="Test.php">./integration</directory>
   </testsuite>
 </phpunit>

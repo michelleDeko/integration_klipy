@@ -1,5 +1,5 @@
 OC.L10N.register(
-    "integration_giphy",
+    "integration_klipy",
     {
     "Connected accounts" : "සම්බන්ධිත ගිණුම්",
     "No results" : "ප්‍රතිථල නැත"

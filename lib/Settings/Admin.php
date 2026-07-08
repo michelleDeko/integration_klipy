@@ -5,9 +5,9 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Giphy\Settings;
+namespace OCA\Klipy\Settings;
 
-use OCA\Giphy\AppInfo\Application;
+use OCA\Klipy\AppInfo\Application;
 use OCP\AppFramework\Http\TemplateResponse;
 use OCP\AppFramework\Services\IInitialState;
 use OCP\IConfig;
@@ -32,13 +32,13 @@ class Admin implements ISettings {
 
 		$linkPreviewEnabled = $this->config->getAppValue(Application::APP_ID, 'link_preview_enabled', '1') === '1';
 		$searchEnabled = $this->config->getAppValue(Application::APP_ID, 'search_gifs_enabled', '1') === '1';
-		$rating = $this->config->getAppValue(Application::APP_ID, 'rating', Application::DEFAULT_RATING) ?: Application::DEFAULT_RATING;
+		$contentFilter = $this->config->getAppValue(Application::APP_ID, 'content_filter', Application::DEFAULT_CONTENT_FILTER) ?: Application::DEFAULT_CONTENT_FILTER;
 
 		$adminConfig = [
 			'api_key' => $apiKey === '' ? '' : 'dummyApiKey',
 			'link_preview_enabled' => $linkPreviewEnabled,
 			'search_gifs_enabled' => $searchEnabled,
-			'rating' => $rating,
+			'content_filter' => $contentFilter,
 		];
 		$this->initialStateService->provideInitialState('admin-config', $adminConfig);
 

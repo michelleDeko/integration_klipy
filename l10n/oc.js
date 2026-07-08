@@ -1,5 +1,5 @@
 OC.L10N.register(
-    "integration_giphy",
+    "integration_klipy",
     {
     "Bad credentials" : "Marrits identificants",
     "Connected accounts" : "Comptes connectats",

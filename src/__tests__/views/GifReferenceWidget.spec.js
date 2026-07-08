@@ -24,7 +24,7 @@ import GifReferenceWidget from '../../views/GifReferenceWidget.vue'
 function mountWidget(richObject = { proxied_url: 'https://nc.local/proxy/gif123' }) {
 	return mount(GifReferenceWidget, {
 		props: {
-			richObjectType: 'integration_giphy_gif',
+			richObjectType: 'integration_klipy_gif',
 			richObject,
 			accessible: true,
 		},
@@ -55,18 +55,18 @@ describe('GifReferenceWidget', () => {
 
 		wrapper.vm.handleGifsBtn()
 		expect(wrapper.vm.gifsEnabled).toBe(false)
-		expect(emitMock).toHaveBeenCalledWith('integration_giphy:gifs:enabled', false)
+		expect(emitMock).toHaveBeenCalledWith('integration_klipy:gifs:enabled', false)
 
 		wrapper.vm.handleGifsBtn()
 		expect(wrapper.vm.gifsEnabled).toBe(true)
-		expect(emitMock).toHaveBeenCalledWith('integration_giphy:gifs:enabled', true)
+		expect(emitMock).toHaveBeenCalledWith('integration_klipy:gifs:enabled', true)
 	})
 
 	it('subscribes to event bus and syncs visibility from other widgets', () => {
 		const wrapper = mountWidget()
 
 		expect(subscribeMock).toHaveBeenCalledWith(
-			'integration_giphy:gifs:enabled',
+			'integration_klipy:gifs:enabled',
 			expect.any(Function),
 		)
 
@@ -81,9 +81,9 @@ describe('GifReferenceWidget', () => {
 
 	it('updates hideButtonTitle based on enabled state', () => {
 		const wrapper = mountWidget()
-		expect(wrapper.vm.hideButtonTitle).toBe('Fold all Giphy GIFs')
+		expect(wrapper.vm.hideButtonTitle).toBe('Fold all Klipy GIFs')
 
 		wrapper.vm.gifsEnabled = false
-		expect(wrapper.vm.hideButtonTitle).toBe('Unfold all Giphy GIFs')
+		expect(wrapper.vm.hideButtonTitle).toBe('Unfold all Klipy GIFs')
 	})
 })

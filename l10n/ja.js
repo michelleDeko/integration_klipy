@@ -1,5 +1,5 @@
 OC.L10N.register(
-    "integration_giphy",
+    "integration_klipy",
     {
     "GIF not found" : "GIFが見つかりませんでした",
     "Bad HTTP method" : "不正なHTTPメソッド",

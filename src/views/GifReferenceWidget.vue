@@ -9,7 +9,7 @@
 			<div v-if="!isLoaded && gifsEnabled" class="loading-icon">
 				<NcLoadingIcon
 					:size="44"
-					:title="t('integration_giphy', 'Loading GIF')" />
+					:title="t('integration_klipy', 'Loading GIF')" />
 			</div>
 			<NcButton
 				class="toggle-gifs-button"
@@ -22,7 +22,7 @@
 				</template>
 			</NcButton>
 			<p v-show="!gifsEnabled" class="gifs-disabled">
-				{{ t('integration_giphy', 'GIFs are disabled') }}
+				{{ t('integration_klipy', 'GIFs are disabled') }}
 			</p>
 			<div v-show="gifsEnabled">
 				<img v-show="isLoaded"
@@ -33,8 +33,8 @@
 					class="attribution"
 					target="_blank"
 					:title="poweredByTitle"
-					href="https://giphy.com">
-					<img :src="poweredByImgSrc" :alt="poweredByTitle">
+					href="https://klipy.com">
+					{{ poweredByTitle }}
 				</a>
 			</div>
 		</div>
@@ -47,7 +47,6 @@ import NcButton from '@nextcloud/vue/components/NcButton'
 import EyeIcon from 'vue-material-design-icons/Eye.vue'
 import EyeOffOutlineIcon from 'vue-material-design-icons/EyeOffOutline.vue'
 
-import { imagePath } from '@nextcloud/router'
 import { getRequestToken } from '@nextcloud/auth'
 import { emit, subscribe } from '@nextcloud/event-bus'
 
@@ -80,8 +79,7 @@ export default {
 		return {
 			gifsEnabled: true,
 			isLoaded: false,
-			poweredByImgSrc: imagePath('integration_giphy', 'powered-by-giphy-badge.gif'),
-			poweredByTitle: t('integration_giphy', 'Powered by Giphy'),
+			poweredByTitle: t('integration_klipy', 'Powered by KLIPY'),
 		}
 	},
 
@@ -93,13 +91,13 @@ export default {
 		},
 		hideButtonTitle() {
 			return this.gifsEnabled
-				? t('integration_giphy', 'Fold all Giphy GIFs')
-				: t('integration_giphy', 'Unfold all Giphy GIFs')
+				? t('integration_klipy', 'Fold all Klipy GIFs')
+				: t('integration_klipy', 'Unfold all Klipy GIFs')
 		},
 	},
 
 	mounted() {
-		subscribe('integration_giphy:gifs:enabled', (state) => {
+		subscribe('integration_klipy:gifs:enabled', (state) => {
 			this.gifsEnabled = !!state
 		})
 	},
@@ -107,7 +105,7 @@ export default {
 	methods: {
 		handleGifsBtn() {
 			this.gifsEnabled = !this.gifsEnabled
-			emit('integration_giphy:gifs:enabled', this.gifsEnabled)
+			emit('integration_klipy:gifs:enabled', this.gifsEnabled)
 		},
 	},
 }
@@ -146,13 +144,14 @@ export default {
 
 		.attribution {
 			position: absolute;
-			left: 0;
-			bottom: 0;
-			height: 70px;
-			img {
-				border-radius: var(--border-radius);
-				height: 100%;
-			}
+			left: 4px;
+			bottom: 4px;
+			padding: 2px 6px;
+			font-size: 11px;
+			color: var(--color-main-text);
+			background-color: var(--color-background-dark);
+			border-radius: var(--border-radius);
+			opacity: 0.85;
 		}
 	}
 }

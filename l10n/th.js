@@ -1,5 +1,5 @@
 OC.L10N.register(
-    "integration_giphy",
+    "integration_klipy",
     {
     "Searching..." : "กำลังค้นหา...",
     "No results" : "ไม่มีผลลัพธ์"

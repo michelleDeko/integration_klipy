@@ -9,7 +9,7 @@ import {
 	NcCustomPickerRenderResult,
 } from '@nextcloud/vue/components/NcRichText'
 
-registerWidget('integration_giphy_gif', async (el, { richObjectType, richObject, accessible }) => {
+registerWidget('integration_klipy_gif', async (el, { richObjectType, richObject, accessible }) => {
 	const { createApp } = await import('vue')
 	const { default: GifReferenceWidget } = await import('./views/GifReferenceWidget.vue')
 
@@ -25,7 +25,7 @@ registerWidget('integration_giphy_gif', async (el, { richObjectType, richObject,
 	app.mount(el)
 }, () => {}, { hasInteractiveView: false })
 
-registerCustomPickerElement('giphy-gif', async (el, { providerId, accessible }) => {
+registerCustomPickerElement('klipy-gif', async (el, { providerId, accessible }) => {
 	const { createApp } = await import('vue')
 	const { default: GifCustomPickerElement } = await import('./views/GifCustomPickerElement.vue')
 
