@@ -16,8 +16,9 @@ jobs:
   build_and_publish:
     runs-on: ubuntu-latest
 
-    # Only allowed to be run on nextcloud-releases repositories
-    if: ${{ github.repository_owner == 'nextcloud-releases' }}
+    # Needed to attach the built tarball as a release asset
+    permissions:
+      contents: write
 
     steps:
       - name: Check actor permission
@@ -125,7 +126,30 @@ jobs:
           cd ${{ env.APP_NAME }}
           make appstore
 
+      - name: Detect release configuration
+        id: release_cfg
+        env:
+          APPSTORE_TOKEN: ${{ secrets.APPSTORE_TOKEN }}
+          APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
+        run: |
+          # Only sign when a signing key is available (upstream app-store key).
+          # Forks without a key still get an unsigned tarball attached to the release.
+          if [ -n "$APP_PRIVATE_KEY" ]; then
+            echo "sign=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "sign=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::No APP_PRIVATE_KEY secret set — skipping app signing, attaching an unsigned tarball."
+          fi
+          # Only publish to the Nextcloud app store when a token is configured.
+          if [ -n "$APPSTORE_TOKEN" ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::No APPSTORE_TOKEN secret set — skipping app store upload, only attaching the tarball to the GitHub release."
+          fi
+
       - name: Checkout server ${{ fromJSON(steps.appinfo.outputs.result).nextcloud.min-version }}
+        if: steps.release_cfg.outputs.sign == 'true'
         continue-on-error: true
         id: server-checkout
         run: |
@@ -135,13 +159,14 @@ jobs:
 
       - name: Checkout server master fallback
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-        if: ${{ steps.server-checkout.outcome != 'success' }}
+        if: ${{ steps.release_cfg.outputs.sign == 'true' && steps.server-checkout.outcome != 'success' }}
         with:
           submodules: true
           repository: nextcloud/server
           path: nextcloud
 
       - name: Sign app
+        if: steps.release_cfg.outputs.sign == 'true'
         run: |
           # Extracting release
           cd ${{ env.APP_NAME }}/build/artifacts
@@ -167,6 +192,7 @@ jobs:
           overwrite: true
 
       - name: Upload app to Nextcloud appstore
+        if: steps.release_cfg.outputs.publish == 'true'
         uses: nextcloud-releases/nextcloud-appstore-push-action@a011fe619bcf6e77ddebc96f9908e1af4071b9c1 # v1
         with:
           app_name: ${{ env.APP_NAME }}
