@@ -9,7 +9,7 @@ OC.L10N.register(
     "Connected accounts" : "Prijungtos paskyros",
     "Klipy integration" : "„Klipy“ integracija",
     "Integration of Klipy" : "„Klipy“ integracija",
-    "Klipy integration provides a unified search provider for GIFs.\n\nIt also provides a link reference provider to render links to GIFs and make it possible to search for GIFs in Talk, Text and potentially anywhere in Nextcloud.\n\nTo use SmartPicker, start typing with `/klipy`." : "„Klipy“ integracija suteikia vieningą GIF failų paieškos paslaugą.\n\nBe to, ji teikia nuorodų pateikimo paslaugą, leidžiančią rodyti nuorodas į GIF failus ir ieškoti GIF failų „Talk“, „Text“ bei, galbūt, bet kurioje „Nextcloud“ vietoje.\n\nNorėdami naudoti „SmartPicker“, pradėkite rašyti su simboliu `/klipy`.",
+    "Klipy integration provides a unified search provider for GIFs.\n\nIt also provides a link reference provider to render links to GIFs and make it possible to search for GIFs in Talk, Text and potentially anywhere in Nextcloud.\n\nTo use SmartPicker, start typing with `/klipy`." : "„Klipy“ integracija suteikia vieningą GIF failų paieškos paslaugą.\n\nBe to, ji teikia nuorodų pateikimo paslaugą, leidžiančią rodyti nuorodas į GIF failus ir ieškoti GIF failų „Pokalbiai“, „Tekstai“ bei, galbūt, bet kurioje „Nextcloud“ vietoje.\n\nNorėdami naudoti „Išmanus rinkiklis“, pradėkite rašyti su simboliu `/klipy`.",
     "G - Level 1" : "G – 1 lygis",
     "PG - Level 2" : "PG – 2 lygis",
     "PG 13 - Level 3" : "PG 12 – 3 lygis",

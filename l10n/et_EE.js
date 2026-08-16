@@ -1,7 +1,7 @@
 OC.L10N.register(
     "integration_klipy",
     {
-    "GIF picker (by Klipy)" : "GIF-failide valija (Klipylt)",
+    "GIF picker (by Klipy)" : "GIF-failide valija (Klipy teenusest)",
     "GIF not found" : "GIF-faili ei leidu",
     "Klipy GIFs" : "GIF-failid Klipy teenusest",
     "Bad HTTP method" : "Vigane HTTP-meetod",
@@ -20,7 +20,7 @@ OC.L10N.register(
     "Enable search provider for GIFs" : "Lülita GIF-failide otsinguteenused sisse",
     "Enable Klipy link previews" : "Lülita Klipy linkide eelvaated sisse",
     "Klipy options saved" : "Klipy eelistused on salvestatud",
-    "Failed to save Klipy options" : "Klipy eelistuste on salvestamine ei õnnestunud",
+    "Failed to save Klipy options" : "Klipy eelistuste salvestamine ei õnnestunud",
     "Searching gifs has been disabled by your administrator" : "Gif-failide otsimine on serveri haldaja poolt keelatud",
     "Gif link previews have been disabled by your administrator" : "Gif-failide linkide eelvaated on serveri haldaja poolt keelatud",
     "Loading GIF" : "Laadin GIF-faile",
@@ -30,7 +30,10 @@ OC.L10N.register(
     "Failed to load GIFs" : "GIF-failide laadimine ei õnnestunud",
     "Klipy GIF picker" : "Klipy GIF-failide valija",
     "Searching..." : "Otsin...",
-    "No results" : "Vasteid ei leitud",
-    "No more GIFs" : "Rohkem GIF-faile ei leidu"
+    "No results" : "Vasteid ei leidu",
+    "No more GIFs" : "Rohkem GIF-faile ei leidu",
+    "Fold all Klipy GIFs" : "Sulge kõik Klipy GIF-failid",
+    "Unfold all Klipy GIFs" : "Ava kõik Klipy GIF-failid",
+    "GIFs are disabled" : "GIF-failide kasutamine on lülitatud välja"
 },
 "nplurals=2; plural=(n != 1);");

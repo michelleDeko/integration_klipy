@@ -11,12 +11,10 @@ use OCA\Klipy\Capabilities;
 use OCA\Klipy\Listener\KlipyReferenceListener;
 use OCA\Klipy\Reference\KlipyReferenceProvider;
 use OCA\Klipy\Search\KlipySearchGifsProvider;
-
 use OCP\AppFramework\App;
 use OCP\AppFramework\Bootstrap\IBootContext;
 use OCP\AppFramework\Bootstrap\IBootstrap;
 use OCP\AppFramework\Bootstrap\IRegistrationContext;
-
 use OCP\Collaboration\Reference\RenderReferenceEvent;
 use OCP\IConfig;
 
@@ -32,7 +30,7 @@ class Application extends App implements IBootstrap {
 		parent::__construct(self::APP_ID, $urlParams);
 
 		$container = $this->getContainer();
-		$this->config = $container->query(IConfig::class);
+		$this->config = $container->get(IConfig::class);
 	}
 
 	public function register(IRegistrationContext $context): void {

@@ -10,6 +10,22 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## 3.0.1 - 2026-08-16
+
+Synced with upstream [`integration_giphy` 2.2.2](https://github.com/nextcloud/integration_giphy/releases/tag/v2.2.2).
+
+### Added
+
+- Added support for Nextcloud 35
+
+### Fixed
+
+- Keep the admin settings page working when the stored API key cannot be decrypted
+
+### Changed
+
+- Update dependencies, CI workflows & translations
+
 ## 3.0.0 - 2026-07-08
 
 ### Changed
