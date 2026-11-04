@@ -15,9 +15,9 @@
 				class="input"
 				type="password"
 				:label="t('integration_klipy', 'Klipy API key')"
-				:show-trailing-button="!!state.api_key"
-				@update:model-value="onInput"
-				@trailing-button-click="state.api_key = '' ; onInput()">
+				:showTrailingButton="!!state.api_key"
+				@update:modelValue="onInput"
+				@trailingButtonClick="state.api_key = '' ; onInput()">
 				<template #icon>
 					<KeyOutlineIcon :size="20" />
 				</template>
@@ -32,22 +32,22 @@
 				</a>
 			</NcNoteCard>
 			<NcSelect
-				:model-value="selectedContentFilter"
+				:modelValue="selectedContentFilter"
 				class="content-filter-select"
-				:input-label="t('integration_klipy', 'Content filter')"
+				:inputLabel="t('integration_klipy', 'Content filter')"
 				label="label"
 				:options="contentFilterOptions"
-				input-id="klipy-content-filter-select"
-				@update:model-value="onContentFilterChange" />
+				inputId="klipy-content-filter-select"
+				@update:modelValue="onContentFilterChange" />
 			<NcFormBox>
 				<NcFormBoxSwitch
-					:model-value="state.search_gifs_enabled"
-					@update:model-value="onCheckboxChanged($event, 'search_gifs_enabled')">
+					:modelValue="state.search_gifs_enabled"
+					@update:modelValue="onCheckboxChanged($event, 'search_gifs_enabled')">
 					{{ t('integration_klipy', 'Enable search provider for GIFs') }}
 				</NcFormBoxSwitch>
 				<NcFormBoxSwitch
-					:model-value="state.link_preview_enabled"
-					@update:model-value="onCheckboxChanged($event, 'link_preview_enabled')">
+					:modelValue="state.link_preview_enabled"
+					@update:modelValue="onCheckboxChanged($event, 'link_preview_enabled')">
 					{{ t('integration_klipy', 'Enable Klipy link previews') }}
 				</NcFormBoxSwitch>
 			</NcFormBox>
@@ -56,22 +56,19 @@
 </template>
 
 <script>
-import KeyOutlineIcon from 'vue-material-design-icons/KeyOutline.vue'
-
-import KlipyIcon from './icons/KlipyIcon.vue'
-
-import { loadState } from '@nextcloud/initial-state'
-import { generateUrl } from '@nextcloud/router'
 import axios from '@nextcloud/axios'
-import { delay } from '../utils.js'
-import { showSuccess, showError } from '@nextcloud/dialogs'
+import { showError, showSuccess } from '@nextcloud/dialogs'
+import { loadState } from '@nextcloud/initial-state'
 import { confirmPassword } from '@nextcloud/password-confirmation'
-
+import { generateUrl } from '@nextcloud/router'
 import NcFormBox from '@nextcloud/vue/components/NcFormBox'
 import NcFormBoxSwitch from '@nextcloud/vue/components/NcFormBoxSwitch'
-import NcSelect from '@nextcloud/vue/components/NcSelect'
 import NcNoteCard from '@nextcloud/vue/components/NcNoteCard'
+import NcSelect from '@nextcloud/vue/components/NcSelect'
 import NcTextField from '@nextcloud/vue/components/NcTextField'
+import KeyOutlineIcon from 'vue-material-design-icons/KeyOutline.vue'
+import KlipyIcon from './icons/KlipyIcon.vue'
+import { delay } from '../utils.js'
 
 // Klipy content safety filter levels
 const contentFilters = {
@@ -118,7 +115,7 @@ export default {
 
 	computed: {
 		contentFilterOptions() {
-			return Object.values(contentFilters).map(cf => {
+			return Object.values(contentFilters).map((cf) => {
 				return {
 					id: cf.value,
 					value: cf.value,
@@ -126,6 +123,7 @@ export default {
 				}
 			})
 		},
+
 		selectedContentFilter() {
 			if (contentFilters[this.state.content_filter]) {
 				const cf = contentFilters[this.state.content_filter]
@@ -150,10 +148,12 @@ export default {
 			this.state[key] = newValue
 			this.saveOptions({ [key]: this.state[key] ? '1' : '0' })
 		},
+
 		onContentFilterChange(newContentFilter) {
 			this.state.content_filter = newContentFilter.value
 			this.saveOptions({ content_filter: this.state.content_filter })
 		},
+
 		onInput() {
 			delay(() => {
 				this.saveOptions({
@@ -161,6 +161,7 @@ export default {
 				}, true)
 			}, 2000)()
 		},
+
 		async saveOptions(values, sensitive = false) {
 			if (sensitive) {
 				await confirmPassword()
@@ -173,7 +174,7 @@ export default {
 				? generateUrl('/apps/integration_klipy/admin-config/sensitive')
 				: generateUrl('/apps/integration_klipy/admin-config')
 			axios.put(url, req)
-				.then((response) => {
+				.then(() => {
 					showSuccess(t('integration_klipy', 'Klipy admin options saved'))
 				})
 				.catch((error) => {

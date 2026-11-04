@@ -29,7 +29,7 @@ OC.L10N.register(
     "Too many requests to Klipy. Please contact your administrator." : "Liiga palju päringuid Klipy teenusele. Palun võta ühendust oma serveri peakasutajaga või haldajaga.",
     "Failed to load GIFs" : "GIF-failide laadimine ei õnnestunud",
     "Klipy GIF picker" : "Klipy GIF-failide valija",
-    "Searching..." : "Otsin...",
+    "Searching…" : "Otsin...",
     "No results" : "Vasteid ei leidu",
     "No more GIFs" : "Rohkem GIF-faile ei leidu",
     "Fold all Klipy GIFs" : "Sulge kõik Klipy GIF-failid",

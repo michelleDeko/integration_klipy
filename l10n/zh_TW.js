@@ -32,7 +32,7 @@ OC.L10N.register(
     "Too many requests to Klipy. Please contact your administrator." : "對 Klipy 的請求過多。請聯絡您的管理員。",
     "Failed to load GIFs" : "載入 GIF 失敗",
     "Klipy GIF picker" : "Klipy GIF 挑選器",
-    "Searching..." : "正在搜尋……",
+    "Searching…" : "正在搜尋⋯⋯",
     "No results" : "無結果",
     "No more GIFs" : "無更多 GIF",
     "Fold all Klipy GIFs" : "折疊所有 Klipy GIF",

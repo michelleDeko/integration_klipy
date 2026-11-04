@@ -28,7 +28,6 @@ OC.L10N.register(
     "Search GIFs" : "ຄົ້ນຫາ GIFs",
     "Powered by Klipy" : "ສະໜັບສະໜູນໂດຍ Klipy",
     "Klipy GIF picker" : "ຕົວເລືອກ GIF ຂອງ Klipy",
-    "Searching..." : "ກຳລັງຄົ້ນຫາ...",
     "No results" : "ບໍ່ມີຜົນ",
     "No more GIFs" : "ບໍ່ມີ GIFs ເພີ່ມເຕີມ",
     "Fold all Klipy GIFs" : "ພັບ GIFs ທັງໝົດຂອງ Klipy",

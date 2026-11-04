@@ -10,3 +10,5 @@ vendor/
 .claude/
 .php-cs-fixer.cache
 tests/.phpunit.cache/
+/test-results/
+/playwright-report/

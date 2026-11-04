@@ -28,7 +28,6 @@ OC.L10N.register(
     "Search GIFs" : "GIF نى ئىزدەڭ",
     "Powered by Klipy" : "Klipy تەرىپىدىن ئىشلەنگەن",
     "Klipy GIF picker" : "Klipy GIF picker",
-    "Searching..." : "ئىزدەش ...",
     "No results" : "ھېچقانداق نەتىجە يوق",
     "No more GIFs" : "تېخىمۇ كۆپ سوۋغات يوق",
     "Fold all Klipy GIFs" : "بارلىق Klipy سوۋغاتلىرىنى قاتلاڭ",

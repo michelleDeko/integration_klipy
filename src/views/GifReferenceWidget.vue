@@ -24,7 +24,7 @@
 			<p v-show="!gifsEnabled" class="gifs-disabled">
 				{{ t('integration_klipy', 'GIFs are disabled') }}
 			</p>
-			<div v-show="gifsEnabled">
+			<div v-if="gifsEnabled">
 				<img v-show="isLoaded"
 					class="image"
 					:src="proxiedUrl"
@@ -42,13 +42,18 @@
 </template>
 
 <script>
-import NcLoadingIcon from '@nextcloud/vue/components/NcLoadingIcon'
+import { getRequestToken } from '@nextcloud/auth'
+import { emit, subscribe } from '@nextcloud/event-bus'
 import NcButton from '@nextcloud/vue/components/NcButton'
+import NcLoadingIcon from '@nextcloud/vue/components/NcLoadingIcon'
 import EyeIcon from 'vue-material-design-icons/Eye.vue'
 import EyeOffOutlineIcon from 'vue-material-design-icons/EyeOffOutline.vue'
 
-import { getRequestToken } from '@nextcloud/auth'
-import { emit, subscribe } from '@nextcloud/event-bus'
+const reducedMotionMediaQuery = '(prefers-reduced-motion: reduce)'
+
+function prefersReducedMotion() {
+	return window.matchMedia?.(reducedMotionMediaQuery).matches ?? false
+}
 
 export default {
 	name: 'GifReferenceWidget',
@@ -65,10 +70,12 @@ export default {
 			type: String,
 			default: '',
 		},
+
 		richObject: {
 			type: Object,
 			default: null,
 		},
+
 		accessible: {
 			type: Boolean,
 			default: true,
@@ -77,7 +84,7 @@ export default {
 
 	data() {
 		return {
-			gifsEnabled: true,
+			gifsEnabled: !prefersReducedMotion(),
 			isLoaded: false,
 			poweredByTitle: t('integration_klipy', 'Powered by KLIPY'),
 		}
@@ -89,6 +96,7 @@ export default {
 				? this.richObject.proxied_url + '?requesttoken=' + encodeURIComponent(getRequestToken())
 				: ''
 		},
+
 		hideButtonTitle() {
 			return this.gifsEnabled
 				? t('integration_klipy', 'Fold all Klipy GIFs')

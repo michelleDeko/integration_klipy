@@ -30,7 +30,6 @@ OC.L10N.register(
     "Search GIFs" : "Пошук GIF-файлів",
     "Powered by Klipy" : "Powered by Klipy",
     "Klipy GIF picker" : "Вибір GIF від Klipy",
-    "Searching..." : "Пошук...",
     "No results" : "Немає результатів",
     "No more GIFs" : "Більше ніяких GIF-файлів",
     "Fold all Klipy GIFs" : "Скласти всі GIF-файли Klipy",

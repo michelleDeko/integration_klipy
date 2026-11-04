@@ -5,7 +5,6 @@ OC.L10N.register(
     "Klipy GIFs" : "GIFs de Klipy",
     "Klipy API key" : "Clave de l'API de Klipy",
     "Powered by Klipy" : "Cola teunoloxía de Klipy",
-    "Searching..." : "Buscando…",
     "No results" : "Nun hai nengún resultáu"
 },
 "nplurals=2; plural=(n != 1);");

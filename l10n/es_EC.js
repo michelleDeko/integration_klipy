@@ -25,7 +25,6 @@ OC.L10N.register(
     "Search GIFs" : "Buscar GIFs",
     "Powered by Klipy" : "Proporcionado por Klipy",
     "Klipy GIF picker" : "Selector de GIF de Klipy",
-    "Searching..." : "Buscando...",
     "No results" : "No hay resultados",
     "No more GIFs" : "No hay más GIFs"
 },

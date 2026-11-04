@@ -28,7 +28,6 @@ OC.L10N.register(
     "Search GIFs" : "Претражи GIF-ове",
     "Powered by Klipy" : "Обезбеђује Klipy",
     "Klipy GIF picker" : "Бирач Klipy GIF-a",
-    "Searching..." : "Претражујем...",
     "No results" : "Нема резултата",
     "No more GIFs" : "Нема више GIF-ова",
     "Fold all Klipy GIFs" : "Подвиј све Klipy GIF сличице",

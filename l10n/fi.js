@@ -14,7 +14,6 @@ OC.L10N.register(
     "Search GIFs" : "Etsi GIF-kuvia",
     "Powered by Klipy" : "Taustavoimana Klipy",
     "Klipy GIF picker" : "Klipyn GIF-valitsin",
-    "Searching..." : "Etsitään...",
     "No results" : "Ei tuloksia",
     "No more GIFs" : "Ei enempää GIF-kuvia"
 },

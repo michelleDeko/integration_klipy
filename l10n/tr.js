@@ -32,7 +32,7 @@ OC.L10N.register(
     "Too many requests to Klipy. Please contact your administrator." : "Çok fazla sayıda Klipy isteği yapıldı. Lütfen yöneticiniz ile görüşün.",
     "Failed to load GIFs" : "GIF dosyaları yüklenemedi",
     "Klipy GIF picker" : "Klipy GIF seçici",
-    "Searching..." : "Aranıyor...",
+    "Searching…" : "Aranıyor…",
     "No results" : "Herhangi bir sonuç bulunamadı",
     "No more GIFs" : "Başka bir GIF yok",
     "Fold all Klipy GIFs" : "Tüm Klipy GIF görsellerini daralt",

@@ -32,7 +32,6 @@ OC.L10N.register(
     "Too many requests to Klipy. Please contact your administrator." : "تعداد درخواست‌های زیاد به Klipy. لطفاً با مدیر سیستم خود تماس بگیرید.",
     "Failed to load GIFs" : "بارگذاری گیف‌ها ناموفق بود",
     "Klipy GIF picker" : "انتخاب‌گر گیف Klipy",
-    "Searching..." : "در حال جستجو...",
     "No results" : "نتیجه‌ای یافت نشد",
     "No more GIFs" : "گیف بیشتری وجود ندارد",
     "Fold all Klipy GIFs" : "جمع کردن همه گیف‌های Klipy",

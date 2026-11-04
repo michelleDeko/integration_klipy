@@ -30,7 +30,6 @@ OC.L10N.register(
     "Too many requests to Klipy. Please contact your administrator." : "Muitas solicitações ao Klipy. Entre em contato com a sua administração.",
     "Failed to load GIFs" : "Falha ao carregar GIFs",
     "Klipy GIF picker" : "Seletor de GIFs do Klipy",
-    "Searching..." : "A procurar...",
     "No results" : "Sem resultados",
     "No more GIFs" : "Sem mais GIFs",
     "Fold all Klipy GIFs" : "Recolher todos os GIFs do Klipy",

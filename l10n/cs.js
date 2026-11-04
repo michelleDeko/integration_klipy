@@ -32,7 +32,7 @@ OC.L10N.register(
     "Too many requests to Klipy. Please contact your administrator." : "Příliš mnoho požadavků na Klipy. Obraťte se na svého správce.",
     "Failed to load GIFs" : "Nepodařilo se načíst GIF obrázky",
     "Klipy GIF picker" : "Volič GIF obrázků ze služby Klipy",
-    "Searching..." : "Hledání …",
+    "Searching…" : "Hledání…",
     "No results" : "Žádné výsledky",
     "No more GIFs" : "Žádné další GIFy",
     "Fold all Klipy GIFs" : "Sbalit veškeré GIF obrázky z Klipy",

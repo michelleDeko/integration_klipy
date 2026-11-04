@@ -18,7 +18,7 @@ Klipy offers a lifetime free GIF API. Create a free API key in the Klipy Partner
 To use SmartPicker, start typing with `/klipy`.
 	]]>
 	</description>
-    <version>3.0.1</version>
+    <version>3.1.0</version>
     <licence>agpl</licence>
     <author>Julien Veyssier</author>
     <author>Michelle</author>
@@ -33,8 +33,8 @@ To use SmartPicker, start typing with `/klipy`.
     <screenshot>https://raw.githubusercontent.com/nextcloud/integration_giphy/main/screenshots/screenshot2.jpg</screenshot>
     <screenshot>https://raw.githubusercontent.com/nextcloud/integration_giphy/main/screenshots/screenshot3.jpg</screenshot>
     <dependencies>
-		<php min-version="8.1"/>
-        <nextcloud min-version="32" max-version="35"/>
+		<php min-version="8.2"/>
+        <nextcloud min-version="33" max-version="36"/>
     </dependencies>
     <settings>
         <admin>OCA\Klipy\Settings\Admin</admin>

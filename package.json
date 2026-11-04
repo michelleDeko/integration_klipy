@@ -11,13 +11,15 @@
 		"build": "NODE_ENV=production vite --mode production build",
 		"dev": "NODE_ENV=development vite --mode development build",
 		"watch": "NODE_ENV=development vite --mode development build --watch",
-		"lint": "eslint --ext .js,.vue src",
-		"lint:fix": "eslint --ext .js,.vue src --fix",
+		"lint": "eslint src",
+		"lint:fix": "eslint src --fix",
 		"stylelint": "stylelint \"src/**/*.vue\" \"src/**/*.scss\" \"src/**/*.css\"",
 		"stylelint:fix": "stylelint \"src/**/*.vue\" \"src/**/*.scss\" \"src/**/*.css\" --fix",
 		"test": "vitest run",
 		"test:watch": "vitest",
-		"test:coverage": "vitest run --coverage"
+		"test:coverage": "vitest run --coverage",
+		"playwright": "playwright test",
+		"playwright:ui": "playwright test --ui"
 	},
 	"repository": {
 		"type": "git",
@@ -38,7 +40,7 @@
 	],
 	"engines": {
 		"node": "^24.0.0",
-		"npm": "^11.3.0"
+		"npm": "^11.11.0"
 	},
 	"dependencies": {
 		"@codog/vue3-infinite-loading": "^0.0.11",
@@ -60,9 +62,11 @@
 	"devDependencies": {
 		"@nextcloud/babel-config": "^1.0.0",
 		"@nextcloud/browserslist-config": "^3.0.0",
-		"@nextcloud/eslint-config": "^8.0.0",
+		"@nextcloud/e2e-test-server": "^0.6.0",
+		"@nextcloud/eslint-config": "^9.0.1",
 		"@nextcloud/stylelint-config": "^3.0.1",
 		"@nextcloud/vite-config": "^2.5.0",
+		"@playwright/test": "^1.63.0",
 		"@vitejs/plugin-vue": "^6.0.4",
 		"@vue/test-utils": "^2.4.6",
 		"jsdom": "^28.1.0",

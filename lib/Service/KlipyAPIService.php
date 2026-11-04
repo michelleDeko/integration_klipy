@@ -11,9 +11,9 @@ use Exception;
 use GuzzleHttp\Exception\ClientException;
 use GuzzleHttp\Exception\ServerException;
 use OCA\Klipy\AppInfo\Application;
+use OCP\AppFramework\Services\IAppConfig;
 use OCP\Http\Client\IClient;
 use OCP\Http\Client\IClientService;
-use OCP\IConfig;
 use OCP\IL10N;
 use OCP\IURLGenerator;
 use OCP\Security\ICrypto;
@@ -46,7 +46,7 @@ class KlipyAPIService {
 	public function __construct(
 		private LoggerInterface $logger,
 		private IL10N $l10n,
-		private IConfig $config,
+		private IAppConfig $appConfig,
 		private IURLGenerator $urlGenerator,
 		private ICrypto $crypto,
 		IClientService $clientService,
@@ -262,7 +262,7 @@ class KlipyAPIService {
 	 * @return string The configured content safety filter (off, low, medium, high)
 	 */
 	private function getContentFilter(): string {
-		return $this->config->getAppValue(Application::APP_ID, 'content_filter', Application::DEFAULT_CONTENT_FILTER)
+		return $this->appConfig->getAppValueString('content_filter', Application::DEFAULT_CONTENT_FILTER, lazy: true)
 			?: Application::DEFAULT_CONTENT_FILTER;
 	}
 
@@ -323,7 +323,7 @@ class KlipyAPIService {
 	 */
 	public function request(string $endPoint, array $params = [], string $method = 'GET'): array {
 		try {
-			$apiKey = $this->config->getAppValue(Application::APP_ID, 'api_key');
+			$apiKey = $this->appConfig->getAppValueString('api_key');
 			$apiKey = $apiKey === '' ? '' : $this->crypto->decrypt($apiKey);
 
 			$url = self::API_BASE_URL . rawurlencode($apiKey) . '/gifs/' . $endPoint;

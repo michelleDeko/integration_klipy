@@ -28,7 +28,6 @@ OC.L10N.register(
     "Search GIFs" : "Tafuta GIFs",
     "Powered by Klipy" : "Inaendeshwa na Klipy",
     "Klipy GIF picker" : "Klipy kiteuzi GIF",
-    "Searching..." : "Inatafuta",
     "No results" : "Hakuna matokeo",
     "No more GIFs" : "Hakuna GIFs zaidi",
     "Fold all Klipy GIFs" : "Kunja GIFs zote za Klipy",
