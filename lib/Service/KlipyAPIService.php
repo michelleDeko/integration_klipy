@@ -168,7 +168,7 @@ class KlipyAPIService {
 		}
 		$items = $this->extractItems($response);
 		foreach ($items as $item) {
-			if (isset($item['slug']) && $item['slug'] === $slug) {
+			if (is_array($item) && ($item['slug'] ?? null) === $slug) {
 				return $item;
 			}
 		}
