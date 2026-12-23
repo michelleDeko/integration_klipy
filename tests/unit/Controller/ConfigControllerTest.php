@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace OCA\Klipy\Tests\Controller;
 
 use OCA\Klipy\AppInfo\Application;
+use OCA\Klipy\AuditLog\AuditLogger;
 use OCA\Klipy\Controller\ConfigController;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Services\IAppConfig;
@@ -48,6 +49,7 @@ class ConfigControllerTest extends TestCase {
 			$this->appConfig,
 			$config,
 			$this->crypto,
+			$this->createMock(AuditLogger::class),
 			'admin',
 		);
 

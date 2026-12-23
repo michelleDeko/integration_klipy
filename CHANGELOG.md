@@ -10,6 +10,22 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## 3.2.0 - 2026-12-23
+
+Synced with upstream [`integration_giphy` 2.4.0](https://github.com/nextcloud/integration_giphy/releases/tag/v2.4.0) and the changes on its `main` branch since then.
+
+### Added
+
+- Write changed admin settings to the admin audit log
+
+### Changed
+
+- Update dependencies, CI workflows & translations
+
+### Removed
+
+- Nextcloud 33 support
+
 ## 3.1.0 - 2026-11-04
 
 Synced with upstream [`integration_giphy` 2.3.0](https://github.com/nextcloud/integration_giphy/releases/tag/v2.3.0) and the changes on its `main` branch since then.

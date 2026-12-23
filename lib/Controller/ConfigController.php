@@ -8,6 +8,8 @@
 namespace OCA\Klipy\Controller;
 
 use OCA\Klipy\AppInfo\Application;
+use OCA\Klipy\AuditLog\AuditLogger;
+use OCA\Klipy\AuditLog\Operation;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
@@ -42,6 +44,7 @@ class ConfigController extends Controller {
 		private IAppConfig $appConfig,
 		private IConfig $config,
 		private ICrypto $crypto,
+		private AuditLogger $auditLogger,
 		private ?string $userId,
 	) {
 		parent::__construct($appName, $request);
@@ -58,7 +61,14 @@ class ConfigController extends Controller {
 			return new DataResponse('', Http::STATUS_BAD_REQUEST);
 		}
 		foreach ($values as $key => $value) {
+			$changed = $this->getAdminValue($key) !== $value;
 			$this->appConfig->setAppValueString($key, $value, lazy: in_array($key, self::LAZY_KEYS, true));
+			if ($changed) {
+				$this->auditLogger->log(Operation::AdminConfigUpdated, 'Klipy admin setting %s was changed to %s', [
+					'config_key' => $key,
+					'config_value' => $value,
+				]);
+			}
 		}
 		return new DataResponse(1);
 	}
@@ -75,14 +85,42 @@ class ConfigController extends Controller {
 			return new DataResponse('', Http::STATUS_BAD_REQUEST);
 		}
 		foreach ($values as $key => $value) {
+			$changed = $this->getAdminValue($key) !== $value;
 			if ($key === 'api_key' && $value !== '') {
 				$encryptedValue = $this->crypto->encrypt($value);
 				$this->appConfig->setAppValueString($key, $encryptedValue);
 			} else {
 				$this->appConfig->setAppValueString($key, $value);
 			}
+			if ($changed) {
+				$this->auditLogger->log(Operation::AdminConfigUpdated, 'Klipy admin setting %s was changed', [
+					'config_key' => $key,
+				]);
+			}
 		}
 		return new DataResponse(1);
+	}
+
+	/**
+	 * An admin value as the app reads it, with the same defaults. The API key is stored encrypted with a random IV,
+	 * so it is decrypted, and a stored key that cannot be decrypted counts as empty, as on the admin page.
+	 */
+	private function getAdminValue(string $key): string {
+		if ($key === 'content_filter') {
+			return $this->appConfig->getAppValueString('content_filter', Application::DEFAULT_CONTENT_FILTER, lazy: true) ?: Application::DEFAULT_CONTENT_FILTER;
+		}
+		if ($key !== 'api_key') {
+			return $this->appConfig->getAppValueString($key, '1');
+		}
+		$apiKey = $this->appConfig->getAppValueString('api_key');
+		if ($apiKey === '') {
+			return '';
+		}
+		try {
+			return $this->crypto->decrypt($apiKey);
+		} catch (\Exception) {
+			return '';
+		}
 	}
 
 	/**

@@ -24,6 +24,16 @@ In the same admin section you can also choose the content safety filter level (o
 
 > **Note:** A test API key allows up to 100 API calls per hour, which is enough to try the integration out before requesting a production key.
 
+### Audit log
+
+When the **admin_audit** app is enabled, the app writes these actions to the audit log. On Nextcloud 36 and later, the operation is in the `data.operation` field of the entry.
+
+| Operation | Written when |
+|---|---|
+| `integration_klipy.admin_config.updated` | An admin changed a setting in the "Connected accounts" admin section. The value is written for the content safety filter and the switches. For the API key, only the name of the setting is written. |
+
+The API key is never written to the audit log.
+
 ## 🛠️ State of maintenance
 
 While there are some things that could be done to further improve this app, the app is currently maintained with **limited effort**. This means:
